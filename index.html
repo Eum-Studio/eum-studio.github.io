@@ -3,50 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이상만의 작업실 | 기출이음 — 공인중개사 1차 기출문제 CBT</title>
-<meta name="description" content="공인중개사 1차 기출문제를 회차·과목별로 풀어 볼 수 있는 무료 CBT 사이트 '기출이음'입니다. 제35·36·37회 240문항, 문항별 해설과 오답노트.">
+<title>이상만의 작업실 — 기출이음 · 기준이음 · 피치</title>
+<meta name="description" content="공인중개사 기출문제 CBT '기출이음', 생활 제도 정보 블로그 '기준이음', 생활 정보 쇼츠 채널 '피치'를 한곳에서 연결합니다. 세 곳 모두 공식 원문을 확인해 만든 무료 자료입니다.">
 <meta name="naver-site-verification" content="cbdb818aa2982820022f46deac7fc4cd27b72416">
 <meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이상만의 작업실">
+<meta property="og:title" content="이상만의 작업실 — 기출이음 · 기준이음 · 피치">
+<meta property="og:description" content="공인중개사 기출 CBT, 생활 제도 정보 블로그, 생활 정보 쇼츠를 한곳에서.">
+<meta property="og:url" content="https://prize7777777.github.io/">
+<meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://prize7777777.github.io/">
 <style>
-  :root{--ink:#16202b;--sub:#5b6b7c;--line:#e3e8ee;--brand:#0b7a4b;--bg:#f7f9fb}
+  :root{--ink:#16202b;--sub:#5b6b7c;--line:#e3e8ee;--brand:#0b7a4b;--accent:#0b7a71;--bg:#f7f9fb;--card:#fff}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  main{max-width:760px;margin:0 auto;padding:56px 20px 72px}
-  h1{font-size:1.6rem;margin:0 0 8px;letter-spacing:-.02em}
-  p.lead{color:var(--sub);margin:0 0 32px}
-  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px;transition:border-color .15s,box-shadow .15s}
-  a.card:hover{border-color:#b9c7d4;box-shadow:0 4px 16px rgba(22,32,43,.07)}
-  a.card strong{display:block;font-size:1.06rem;margin-bottom:4px}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 20px 64px}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}
+  .tagline{margin:6px 0 0;color:var(--sub);font-size:.95rem}
+  .hub-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+  .hub-nav a{color:var(--sub);text-decoration:none}
+  .hub-nav a:hover{color:var(--accent);text-decoration:underline}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;transition:border-color .15s,box-shadow .15s}
+  a.card:hover{border-color:#b9c7d4;box-shadow:0 6px 20px rgba(22,32,43,.07)}
+  a.card .kicker{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  a.card strong{display:block;font-size:1.12rem;margin-bottom:6px}
   a.card>span{color:var(--sub);font-size:.94rem}
-  a.card em{display:inline-block;margin-top:10px;color:var(--brand);font-style:normal;font-weight:600;font-size:.92rem}
-  /* 브랜드 워드마크: '이음' 강조 */
-  .wm-b{color:#0b7a71;font-weight:900;font-size:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(11,122,113,.34);text-decoration-skip-ink:none}
+  a.card em{margin-top:auto;padding-top:14px;color:var(--brand);font-style:normal;font-weight:700;font-size:.92rem}
+  a.card.wide{grid-column:1 / -1}
   .wm-a{color:inherit}
-  .brandline{font-weight:800}
-  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:.85rem}
+  .wm-b{color:var(--accent);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(11,122,113,.34);text-decoration-skip-ink:none}
+  section.map{margin-top:34px;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  section.map h2{font-size:1.02rem;margin:0 0 12px}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .cols h3{font-size:.86rem;margin:0 0 8px;color:var(--sub);letter-spacing:.04em}
+  .cols ul{list-style:none;margin:0;padding:0;font-size:.92rem}
+  .cols li{padding:3px 0}
+  .cols a{color:var(--ink);text-decoration:none}
+  .cols a:hover{color:var(--accent);text-decoration:underline}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:.85rem}
+  footer a{color:var(--sub)}
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr;gap:14px}
+    .wrap{padding:34px 18px 52px}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>이상만의 작업실</h1>
-  <p class="lead">직접 만든 학습 도구를 모아 둔 곳입니다. 설치 없이 브라우저에서 바로 쓸 수 있습니다. 공인중개사 기출 CBT는 <span class="brandline"><span class="wm-a">기출</span><span class="wm-b">이음</span></span>에서 운영합니다.</p>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>이상만의 작업실</h1>
+      <p class="tagline">생활 제도 정보 · 기출 학습 · 쇼츠를 한곳에서. 모두 설치 없이 브라우저에서 바로 씁니다.</p>
+    </div>
+    <nav class="hub-nav" aria-label="하위 사이트">
+      <a href="/Prize/">기출이음</a>
+      <a href="/Blog/">기준이음</a>
+      <a href="https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ" target="_blank" rel="noopener">피치 쇼츠</a>
+    </nav>
+  </header>
 
-  <a class="card" href="https://prize7777777.github.io/Prize/">
-    <strong><span class="wm-a">기출</span><span class="wm-b">이음</span> — 공인중개사 1차 기출문제 CBT</strong>
-    <span>제35·36·37회 1차 1교시(부동산학개론 · 민법 및 민사특별법) 240문항. 회차·과목별 풀이, 문항마다 해설과 선지별 검토, 자동 채점.</span>
-    <em>바로 풀어보기 →</em>
-  </a>
+  <div class="grid">
+    <a class="card" href="/Prize/">
+      <span class="kicker">기출 학습 · CBT</span>
+      <strong><span class="wm-a">기출</span><span class="wm-b">이음</span></strong>
+      <span>공인중개사 1차 기출문제 240문항(제35·36·37회). 실전 모의고사·학습 모드·오답노트와 문항별 해설, 선지별 검토까지 무료로 제공합니다.</span>
+      <em>기출이음 열기 →</em>
+    </a>
 
-  <a class="card" href="https://prize7777777.github.io/Prize/cbt.html">
-    <strong>모의고사 응시 화면</strong>
-    <span>회차를 골라 실전처럼 시간을 재고 풀고 싶을 때 사용하는 응시 모드입니다.</span>
-    <em>응시 모드 열기 →</em>
-  </a>
+    <a class="card" href="/Blog/">
+      <span class="kicker">생활 제도 정보 블로그</span>
+      <strong><span class="wm-a">기준</span><span class="wm-b">이음</span></strong>
+      <span>양도소득세·증여세·취득세, 전세 계약, 청약, 공인회계사·공인중개사 시험, 예금자보호·국민연금을 공식 원문으로 확인해 기준일과 출처를 함께 적습니다.</span>
+      <em>기준이음 열기 →</em>
+    </a>
+
+    <a class="card wide" href="https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ" target="_blank" rel="noopener">
+      <span class="kicker">유튜브 쇼츠</span>
+      <strong>피치</strong>
+      <span>생활 정보를 1분 쇼츠로 매일 올립니다. 쇼츠에서 다룬 주제는 기준이음에서 표·계산 예시·공식 출처까지 붙여 다시 정리합니다.</span>
+      <em>피치 채널 보기 →</em>
+    </a>
+  </div>
+
+  <section class="map">
+    <h2>바로 가기</h2>
+    <div class="cols">
+      <div>
+        <h3>기출이음</h3>
+        <ul>
+          <li><a href="/Prize/past/j37-1st/">제37회 1차 기출</a></li>
+          <li><a href="/Prize/past/j36-1st/">제36회 1차 기출</a></li>
+          <li><a href="/Prize/past/j35-1st/">제35회 1차 기출</a></li>
+          <li><a href="/Prize/cbt.html">모의고사 응시</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>기준이음</h3>
+        <ul>
+          <li><a href="/Blog/category/tax.html">세금·신고</a></li>
+          <li><a href="/Blog/category/realestate.html">부동산·전세</a></li>
+          <li><a href="/Blog/category/cert.html">자격증·시험</a></li>
+          <li><a href="/Blog/category/money.html">생활금융·지원금</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>채널·안내</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ" target="_blank" rel="noopener">유튜브 피치</a></li>
+          <li><a href="/Blog/about.html">기준이음 소개</a></li>
+          <li><a href="/Blog/editorial.html">편집·검증 원칙</a></li>
+          <li><a href="/Prize/contact.html">문의·오류 신고</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    문의·오류 신고는 <a href="https://prize7777777.github.io/Prize/contact.html">문의 페이지</a>를 이용해 주세요. · © 2026 이상만
+    <p>세 사이트는 같은 기준(공식 원문 확인 · 기준일 표시)으로 운영합니다. · © 2026 이상만</p>
   </footer>
-</main>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"이상만의 작업실","url":"https://prize7777777.github.io/","inLanguage":"ko-KR","description":"공인중개사 기출 CBT 기출이음, 생활 제도 정보 블로그 기준이음, 생활 정보 쇼츠 채널 피치를 연결하는 허브입니다."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"기출이음","url":"https://prize7777777.github.io/Prize/"},
+ {"@type":"ListItem","position":2,"name":"기준이음","url":"https://prize7777777.github.io/Blog/"},
+ {"@type":"ListItem","position":3,"name":"피치","url":"https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ"}]}
+</script>
 </body>
 </html>

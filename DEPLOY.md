@@ -13,9 +13,11 @@
 
 ## 파일
 
-- `index.html` — 안내 허브. 네이버 소유확인 메타태그 + `/Prize/`·`/Prize/cbt.html` 바로가기 카드
-- `sitemap.xml` — 루트 1 + `/Prize/` 14개 = **15 URL**
-- `robots.txt` — `Allow: /`, `Sitemap:` 두 줄(루트·`/Prize/`)
+- `index.html` — **통합 허브**. 기출이음(`/Prize/`)·기준노트(`/Blog/`)·유튜브 ‘피치’를 카드로 연결하고, 하위 사이트 바로 가기 목록과 JSON-LD(WebSite·ItemList)를 둡니다. 네이버 소유확인 메타태그 유지
+- `build_hub.py` — 하위 두 사이트의 `sitemap.xml`을 읽어 호스트 통합 `sitemap.xml`과 `robots.txt`를 다시 씁니다(새 글 배포 후 한 번 실행)
+- `sitemap.xml` — 루트 1 + `/Prize/` 14 + `/Blog/` 21 = **36 URL** 통합
+- `robots.txt` — `Allow: /` + `Sitemap:` 3줄(통합·`/Prize/`·`/Blog/`)
+- `ads.txt` — 호스트 루트용. AdSense 승인 후 pub-ID 한 곳(`prize7777777.github.io/ads.txt`)만 채우면 `/Prize/`·`/Blog/` 모두에 적용
 - `.nojekyll` — Jekyll 처리 없이 그대로 배포
 
 ## 네이버 서치어드바이저
@@ -33,7 +35,7 @@
 ```
 https://prize7777777.github.io/                 200  (naver-site-verification 메타 노출)
 https://prize7777777.github.io/robots.txt       200
-https://prize7777777.github.io/sitemap.xml      200  (loc 15개)
+https://prize7777777.github.io/sitemap.xml      200  (loc 36개 — Prize 14 + Blog 21 + 루트)
 https://prize7777777.github.io/Prize/           200
 https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 ```
@@ -41,7 +43,8 @@ https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 ## 재빌드가 필요할 때
 
 - 본체 문항·페이지를 바꾸면 `sites/cert-cbt/`에서 `python3 build.py && python3 verify.py` → `git push` (별도 저장소).
-- 이 허브의 링크·문구를 바꾸면 `sites/root-hub/`에서 수정 → `git commit && git push`. `sitemap.xml`은 본체 회차가 늘면 함께 갱신.
+- 이 허브의 링크·문구를 바꾸면 `sites/root-hub/`의 `index.html`을 고치고, `python3 build_hub.py`로 `sitemap.xml`·`robots.txt`를 다시 만든 뒤 배포합니다.
+- 하위 사이트에 글·회차가 늘면 `python3 build_hub.py` 한 번이면 통합 sitemap에 반영됩니다.
 
 ## 참고: 네이버 로그인 차단
 

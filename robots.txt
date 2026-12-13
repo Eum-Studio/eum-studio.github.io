@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prize7777777.github.io/sitemap.xml
+# 하위 사이트 sitemap (각 사이트 빌드가 생성)
 Sitemap: https://prize7777777.github.io/Prize/sitemap.xml
+Sitemap: https://prize7777777.github.io/Blog/sitemap.xml
+
+# 호스트 통합 sitemap (위 두 개 + 루트를 합친 것)
+Sitemap: https://prize7777777.github.io/sitemap.xml

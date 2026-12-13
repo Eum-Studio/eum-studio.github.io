@@ -15,9 +15,18 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://prize7777777.github.io/">
 <style>
-  :root{--ink:#16202b;--sub:#5b6b7c;--line:#e3e8ee;--brand:#0b7a4b;--accent:#0b7a71;--bg:#f7f9fb;--card:#fff}
+  :root{--ink:#16202b;--sub:#5b6b7c;--line:#e3e8ee;--brand:#0b7a4b;--accent:#0b7a71;--bg:#f7f9fb;--card:#fff;
+    --glow:radial-gradient(880px 420px at 10% -12%,rgba(45,212,191,.20),transparent 62%),
+           radial-gradient(820px 400px at 90% -8%,rgba(99,102,241,.16),transparent 64%);
+    --grad-a:linear-gradient(135deg,#0f9f7f,#0e8f9a 48%,#38bdf8);
+    --grad-b:linear-gradient(135deg,#0f766e,#3b4b9e 52%,#2dd4bf);}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e7eef7;--sub:#94a3b8;--line:#22304a;--brand:#5eead4;--accent:#5eead4;--bg:#0a1018;--card:#111a26;
+      --glow:radial-gradient(900px 440px at 10% -12%,rgba(45,212,191,.22),transparent 62%),
+             radial-gradient(840px 420px at 90% -8%,rgba(99,102,241,.26),transparent 64%);}
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--glow),var(--bg);background-attachment:fixed;line-height:1.65}
   .wrap{max-width:920px;margin:0 auto;padding:48px 20px 64px}
   header.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
   h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}
@@ -27,13 +36,17 @@
   .hub-nav a:hover{color:var(--accent);text-decoration:underline}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;transition:border-color .15s,box-shadow .15s}
-  a.card:hover{border-color:#b9c7d4;box-shadow:0 6px 20px rgba(22,32,43,.07)}
+  a.card{position:relative;overflow:hidden}
+  a.card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad-b);opacity:.9}
+  a.card:hover{border-color:#b9c7d4;box-shadow:0 10px 30px rgba(22,32,43,.12);transform:translateY(-1px)}
+  a.card:first-child:before{background:var(--grad-a)}
   a.card .kicker{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   a.card strong{display:block;font-size:1.12rem;margin-bottom:6px}
   a.card>span{color:var(--sub);font-size:.94rem}
   a.card em{margin-top:auto;padding-top:14px;color:var(--brand);font-style:normal;font-weight:700;font-size:.92rem}
   a.card.wide{grid-column:1 / -1}
   .wm-a{color:inherit}
+  .kicker{background:linear-gradient(90deg,var(--accent),#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent!important}
   .wm-b{color:var(--accent);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(11,122,113,.34);text-decoration-skip-ink:none}
   section.map{margin-top:34px;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:16px}
   section.map h2{font-size:1.02rem;margin:0 0 12px}

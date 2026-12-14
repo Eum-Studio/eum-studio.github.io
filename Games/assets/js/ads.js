@@ -125,7 +125,7 @@ window.HK_AD_CONFIG = {
   var HOUSE = {
     home: {
       eyebrow: "하루 안내",
-      title: "오늘 세 칸을 다 풀었다면",
+      title: "오늘 게임을 다 즐겼다면",
       text: "자유 연습에서 새 낱말·숫자·연결 문제를 무제한으로 풀 수 있어요.",
       label: "연습 모드 열기",
       href: "word.html?mode=practice"
@@ -133,13 +133,13 @@ window.HK_AD_CONFIG = {
     modal: {
       eyebrow: "하루 더",
       title: "연습 모드는 지금도 열려 있어요",
-      text: "오늘 세 칸을 마쳤다면, 새 문제를 무제한으로 풀 수 있습니다.",
+      text: "오늘 게임을 마쳤다면, 새 문제를 무제한으로 풀 수 있습니다.",
       label: "연습 모드 열기",
       href: "index.html#todayTitle"
     },
     info: {
       eyebrow: "오늘의 퍼즐",
-      title: "세 칸은 자정에 새로 열립니다",
+      title: "새 게임은 매일 새로 열립니다",
       text: "낱말·숫자·연결 세 문제를 오늘 날짜로 만들고, 모두에게 같은 문제를 냅니다.",
       label: "오늘의 퍼즐로",
       href: "index.html"

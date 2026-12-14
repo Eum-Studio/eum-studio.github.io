@@ -282,6 +282,16 @@ img, svg { max-width: 100%; }
 .g-math .game-icon { color: #0e7490; border-color: rgba(34, 184, 207, .22); }
 .g-link .game-icon { color: #b45309; border-color: rgba(245, 158, 11, .26); }
 
+.rec-badge {
+  margin-right: auto; display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 750; letter-spacing: .01em;
+  color: #fff; background: var(--card-grad, var(--grad-brand));
+  white-space: nowrap;
+}
+.game-card.is-rec { border-color: rgba(124, 92, 247, .38); }
+.game-card.is-rec .rec-badge { box-shadow: 0 2px 8px rgba(79, 70, 229, .22); }
+
 .card-title { font-size: 19px; margin: 0 0 4px; }
 .card-desc { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
@@ -747,7 +757,7 @@ img, svg { max-width: 100%; }
 
 /* 좁은 화면에서 헤더 정리 */
 @media (max-width: 719px) {
-  .brand-sub { display: none; }
+  .brand-sub { display: block; font-size: 10px; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
   .header-row { min-height: 58px; }
   .nav { order: 3; width: 100%; margin: 0 0 8px; }

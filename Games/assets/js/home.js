@@ -6,6 +6,33 @@
   "use strict";
 
   var GAMES = [["word", "낱말"], ["math", "숫자"], ["link", "연결"]];
+  var REC_LABEL = "오늘의 추천";
+
+  /* 날짜 번호에 따라 '오늘의 추천' 게임을 매일 바꿔 붙입니다(같은 날은 누구나 같은 추천). */
+  function markRecommendation() {
+    var t = HK.today();
+    var pick = GAMES[t.number % GAMES.length][0];
+    var cards = document.querySelectorAll("[data-game-card]");
+    Array.prototype.forEach.call(cards, function (card) {
+      var top = card.querySelector(".card-top");
+      if (!top) return;
+      var badge = top.querySelector(".rec-badge");
+      if (card.getAttribute("data-game-card") === pick) {
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "rec-badge";
+          badge.textContent = REC_LABEL;
+          var num = top.querySelector(".game-num");
+          if (num && num.nextSibling) top.insertBefore(badge, num.nextSibling);
+          else top.appendChild(badge);
+        }
+        card.classList.add("is-rec");
+      } else {
+        if (badge) badge.parentNode.removeChild(badge);
+        card.classList.remove("is-rec");
+      }
+    });
+  }
 
   function currentStats() {
     return HK.stats(HK.today().key);
@@ -26,6 +53,7 @@
   }
 
   function render() {
+    markRecommendation();
     var s = currentStats();
     var box = document.getElementById("homeResult");
     if (box) box.textContent = s.doneToday ? previewText(s) : "아직 푼 퍼즐이 없어요";

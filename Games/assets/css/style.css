@@ -762,6 +762,15 @@ img, svg { max-width: 100%; }
 /* 좁은 화면에서 헤더 정리 */
 @media (max-width: 719px) {
   .brand-sub { display: block; font-size: 10px; }
+  .nav { position: relative; }
+  .nav::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 26px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .96));
+    pointer-events: none;
+  }
   .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
   .header-row { min-height: 58px; }
   .nav { order: 3; width: 100%; margin: 0 0 8px; }
@@ -820,4 +829,178 @@ img, svg { max-width: 100%; }
   .return-banner-text { font-size: 13.5px; }
   .return-banner-actions { width: 100%; }
   .return-banner-go { flex: 1 1 auto; }
+}
+
+/* ==========================================================================
+   동적 아케이드 게임 (2026-12-15 추가)
+   --------------------------------------------------------------------------
+   * 무대(.arcade-stage)는 캔버스 비율을 CSS로 고정해 광고·레이아웃이 밀리지 않습니다.
+   * 조작 영역 위에는 어떤 광고도 올리지 않습니다.
+   ========================================================================== */
+.g-reflex { --card-grad: linear-gradient(90deg, #22e0d0, #4f46e5); }
+.g-timing { --card-grad: linear-gradient(90deg, #7c5cf7, #22b8cf); }
+.g-jump { --card-grad: linear-gradient(90deg, #ff8a5b, #7c5cf7); }
+.g-reflex .game-icon { color: #0e7490; border-color: rgba(34, 224, 208, .28); }
+.g-timing .game-icon { color: #5b3bd6; border-color: rgba(124, 92, 247, .26); }
+.g-jump .game-icon { color: #b45309; border-color: rgba(255, 138, 91, .3); }
+
+.arcade-board { padding: 16px; }
+
+.arcade-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14162f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.arcade-stage--wide { aspect-ratio: 4 / 3; }
+.arcade-canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+
+.arcade-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(30, 32, 72, .58), rgba(10, 12, 28, .88));
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.arcade-overlay.is-hidden { display: none; }
+.arcade-overline {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #22e0d0;
+}
+.arcade-headline {
+  margin: 0;
+  font-size: clamp(19px, 4.8vw, 27px);
+  letter-spacing: -.03em;
+  color: #fff;
+}
+.arcade-text {
+  margin: 0;
+  max-width: 26em;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .76);
+}
+.arcade-keys { margin: 0; font-size: 11.5px; color: rgba(255, 255, 255, .5); }
+.arcade-overlay .btn-primary { margin-top: 4px; }
+
+.arcade-hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.hud-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.hud-item b {
+  font-size: 15.5px;
+  font-weight: 850;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.arcade-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.arcade-tip { margin: 0; flex: 1 1 12em; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* ---------------------------------------------------------- 전체 게임 목록 */
+.game-list { display: grid; gap: 10px; }
+.game-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  transition: transform .16s, border-color .16s, box-shadow .16s;
+}
+.game-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 92, 247, .34);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.tile-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--grad-soft);
+  color: var(--brand-ink);
+  border: 1px solid rgba(124, 92, 247, .16);
+}
+.tile-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.tile-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tile-name { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.tile-desc { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.tile-meta { font-size: 11.5px; font-weight: 700; color: var(--brand-ink); }
+.tile-meta b { font-weight: 850; }
+.kind-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.kind-tag.is-arcade { background: rgba(34, 224, 208, .16); color: #0b6b7d; }
+.tile-state {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.game-tile[data-state="done"] { border-color: rgba(15, 157, 88, .32); }
+.game-tile[data-state="done"] .tile-state { background: var(--ok-soft); color: #0b7a45; }
+.game-tile[data-state="todo"] .tile-state { display: none; }
+
+@media (min-width: 620px) {
+  .game-list { grid-template-columns: repeat(2, 1fr); }
+  .arcade-stage--wide { aspect-ratio: 16 / 10; }
+  .arcade-board { padding: 20px; }
+}
+
+@media (min-width: 900px) {
+  .game-list { grid-template-columns: repeat(3, 1fr); }
+  .arcade-hud { gap: 10px; }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이용안내 — 게임 방법과 기록·광고 안내 | 하루이음</title>
-<meta name="description" content="하루이음의 세 가지 데일리 퍼즐 규칙, 연속 기록 계산 방식, 자유 연습, 광고 위치와 데이터 처리 방침을 한 페이지에 정리했습니다.">
+<meta name="description" content="하루이음의 동적 게임 3종과 데일리 퍼즐 3종의 규칙, 연속 기록 계산 방식, 자유 연습, 광고 위치와 데이터 처리 방침을 한 페이지에 정리했습니다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://prize7777777.github.io/Games/guide.html">
 <meta property="og:type" content="article">
@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"하루에 몇 번 풀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"각 게임의 오늘 퍼즐은 하루 한 번입니다. 자유 연습은 횟수 제한 없이 즐길 수 있습니다."}},{"@type":"Question","name":"연속 기록은 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"한국 시간 기준 하루에 세 게임 중 하나 이상을 마치면 그날 기록이 됩니다. 하루를 건너뛰면 연속이 1일부터 다시 시작합니다."}},{"@type":"Question","name":"정답은 언제 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"매일 새로운 문제로 바뀝니다. 같은 날 접속한 사람은 모두 같은 문제를 풉니다."}}]}</script>
 </head>
 <body>
@@ -56,10 +56,13 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <div class="nav-scroll">
-        <a href="index.html">오늘의 퍼즐</a>
+        <a href="index.html">오늘의 게임</a>
         <a href="word.html">낱말</a>
         <a href="math.html">숫자</a>
         <a href="link.html">연결</a>
+        <a href="reflex.html">반응</a>
+        <a href="timing.html">타이밍</a>
+        <a href="jump.html">점프</a>
         <a href="guide.html" aria-current="page">이용안내</a>
       </div>
     </nav>
@@ -73,17 +76,49 @@
   <div class="doc-head">
     <div class="wrap prose">
       <h1 class="doc-title">이용안내</h1>
-      <p class="doc-lede">세 가지 퍼즐의 규칙, 기록이 쌓이는 방식, 광고가 놓이는 자리까지 한 페이지에 정리했습니다.</p>
-      <p class="doc-meta">기준일 2026년 12월 14일 · 운영: 하루이음</p>
+      <p class="doc-lede">동적 게임 3종과 날짜 퍼즐 3종의 규칙, 기록이 쌓이는 방식, 광고가 놓이는 자리까지 한 페이지에 정리했습니다.</p>
+      <p class="doc-meta">기준일 2026년 12월 15일 · 운영: 하루이음</p>
     </div>
   </div>
 
   <div class="doc-body">
     <div class="wrap prose">
       <h2 id="what">하루이음은 무엇인가요</h2>
-      <p>매일 새로 열리는 무료 미니게임을 모은 사이트입니다. 회원가입도, 앱 설치도, 결제도 없습니다. 오늘 날짜로 문제를 만들기 때문에 같은 날 접속한 사람은 누구나 같은 문제를 풉니다.</p>
+      <p>매일 새로 열리는 무료 미니게임을 모은 사이트입니다. 회원가입도, 앱 설치도, 결제도 없습니다. 손과 눈으로 하는 짧은 동적 게임 세 가지와, 날짜로 문제가 정해지는 퍼즐 세 가지를 함께 두었습니다. 같은 날 접속한 사람은 누구나 같은 추천과 같은 문제를 봅니다.</p>
 
-      <h2 id="games">세 가지 퍼즐</h2>
+      <h2 id="arcade">동적 게임 세 가지</h2>
+      <table>
+        <thead><tr><th>게임</th><th>목표</th><th>기록</th></tr></thead>
+        <tbody>
+          <tr><td>눈치 반응</td><td>켜진 신호에 최대한 빠르게 탭</td><td>5회 평균 반응속도(ms)</td></tr>
+          <tr><td>한 칸 멈춤</td><td>오가는 막대를 가운데 구간에서 정지</td><td>10회 합산 점수</td></tr>
+          <tr><td>한 칸 점프</td><td>장애물을 넘어 최대한 멀리</td><td>버틴 거리(m)</td></tr>
+        </tbody>
+      </table>
+      <p>동적 게임은 탭·클릭·스페이스 키로 조작합니다. 한 판이 30초에서 1분 남짓이라 공부나 일 사이에 머리를 식히기 좋습니다.</p>
+
+      <h3>눈치 반응</h3>
+      <ul>
+        <li>0.7~2.4초 사이의 무작위 시점에 신호가 켜집니다. 신호가 켜진 뒤 누른 시간이 그 회차의 기록입니다.</li>
+        <li>너무 일찍 누르면 그 회차는 0.6초 패널티로 처리됩니다. 다섯 회차의 평균이 오늘의 기록입니다.</li>
+        <li>낮을수록 좋은 기록입니다. 230ms 이하 S, 280ms 이하 A, 340ms 이하 B로 나눕니다.</li>
+      </ul>
+
+      <h3>한 칸 멈춤</h3>
+      <ul>
+        <li>막대가 좌우로 오갑니다. 목표 구간은 가운데의 밝은 띠이고, 회차마다 좁아지고 빨라집니다.</li>
+        <li>가운데에 가까울수록 점수가 높고, 구간 안이면 보너스 25점, 정중앙에 가까우면 PERFECT 보너스 50점이 붙습니다.</li>
+        <li>열 회차 합산 최대 1,500점입니다. 높을수록 좋은 기록입니다.</li>
+      </ul>
+
+      <h3>한 칸 점프</h3>
+      <ul>
+        <li>다가오는 장애물을 넘습니다. 장애물은 세 가지 높이로 나오고, 거리가 늘수록 속도가 오릅니다.</li>
+        <li>한 번 부딪히면 한 판이 끝납니다. 그만하기를 눌러도 그때까지의 거리로 결과가 열립니다.</li>
+        <li>버틴 거리가 기록이고, 높을수록 좋습니다.</li>
+      </ul>
+
+      <h2 id="games">날짜 퍼즐 세 가지</h2>
       <table>
         <thead><tr><th>퍼즐</th><th>목표</th><th>기회</th></tr></thead>
         <tbody>
@@ -132,6 +167,9 @@
         <li>낱말: <code>하루이음 낱말 #348 4/6</code> 과 색 표시 세 칸 × 시도 수</li>
         <li>숫자: <code>하루이음 숫자 #348 — 성공 3수</code></li>
         <li>연결: <code>하루이음 연결 #348 — 4/4 · 실수 1</code></li>
+        <li>눈치 반응: <code>하루이음 눈치 반응 #348 — 평균 248ms (A)</code></li>
+        <li>한 칸 멈춤: <code>하루이음 한 칸 멈춤 #348 — 1180점 (A)</code></li>
+        <li>한 칸 점프: <code>하루이음 한 칸 점프 #348 — 264m (A)</code></li>
       </ul>
 
       <h2 id="sound">효과음</h2>
@@ -171,6 +209,10 @@
         <details>
           <summary>숫자 퍼즐이 안 풀리는 것 같아요.</summary>
           <p>모든 문제는 풀이가 있는 조합만 출제합니다. 나눗셈이 분수로 이어지는 경우도 있으니, 되돌리기로 한 단계씩 확인해 보세요. 그래도 막히면 정답 보기로 예시 식을 볼 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>동적 게임 최고 점수도 저장되나요?</summary>
+          <p>네. 동적 게임의 최고 기록은 이 브라우저의 저장 공간에만 저장되고 서버로 보내지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다. 낮을수록 좋은 기록인 눈치 반응만 최솟값을, 나머지는 최댓값을 남깁니다.</p>
         </details>
         <details>
           <summary>광고가 게임을 가리지 않나요?</summary>
@@ -218,7 +260,7 @@
 </footer>
 
 <script src="assets/js/return-banner.js?v=1"></script>
-<script src="assets/js/core.js?v=1"></script>
+<script src="assets/js/core.js?v=2"></script>
 <script src="assets/js/ads.js?v=1"></script>
 </body>
 </html>

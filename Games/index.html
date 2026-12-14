@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하루이음 — 가벼운 휴식, 낱말·숫자·연결 미니게임</title>
-<meta name="description" content="매일 새로 열리는 무료 데일리 퍼즐. 3음절 낱말 추론, 숫자 4개로 24 만들기, 16개 항목 연결하기를 가입 없이 브라우저에서 바로 풀고 연속 기록을 이어가세요.">
+<title>하루이음 — 매일 바뀌는 동적 미니게임, 지금 한 판</title>
+<meta name="description" content="매일 세 가지 게임이 새로 추천되는 무료 미니게임. 반응속도·타이밍·점프 동적 아케이드와 낱말·숫자·연결 퍼즐을 가입 없이 브라우저에서 바로 즐기세요.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://prize7777777.github.io/Games/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하루이음">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="하루이음 — 가벼운 휴식, 낱말·숫자·연결 미니게임">
-<meta property="og:description" content="매일 새로 열리는 무료 데일리 퍼즐. 낱말 추론·숫자 24 만들기·연결 퍼즐을 가입 없이 바로 풀고 연속 기록을 이어가세요.">
+<meta property="og:title" content="하루이음 — 매일 바뀌는 동적 미니게임, 지금 한 판">
+<meta property="og:description" content="반응속도·타이밍·점프 아케이드와 낱말·숫자·연결 퍼즐을 가입 없이 바로. 매일 추천 세 칸이 바뀝니다.">
 <meta property="og:url" content="https://prize7777777.github.io/Games/index.html">
 <meta property="og:image" content="https://prize7777777.github.io/Games/assets/img/og-cover.svg">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,8 +30,8 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"하루이음","alternateName":["Harueum","Haruieum"],"url":"https://prize7777777.github.io/Games/","description":"매일 새로 열리는 무료 데일리 퍼즐. 낱말 추론, 숫자 24 만들기, 연결 퍼즐 세 가지를 가입 없이 브라우저에서 즐깁니다.","inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"하루이음","url":"https://prize7777777.github.io/Games/"}}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"하루이음","alternateName":["Harueum","Haruieum"],"url":"https://prize7777777.github.io/Games/","description":"매일 세 가지 게임이 새로 추천되는 무료 미니게임. 반응속도·타이밍·점프 동적 아케이드와 낱말·숫자·연결 퍼즐을 가입 없이 브라우저에서 즐깁니다.","inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"하루이음","url":"https://prize7777777.github.io/Games/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -56,10 +56,13 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <div class="nav-scroll">
-        <a href="index.html" aria-current="page">오늘의 퍼즐</a>
+        <a href="index.html" aria-current="page">오늘의 게임</a>
         <a href="word.html">낱말</a>
         <a href="math.html">숫자</a>
         <a href="link.html">연결</a>
+        <a href="reflex.html">반응</a>
+        <a href="timing.html">타이밍</a>
+        <a href="jump.html">점프</a>
         <a href="guide.html">이용안내</a>
       </div>
     </nav>
@@ -74,7 +77,7 @@
     <div class="wrap hero-inner">
       <p class="eyebrow">매일 새로운 추천 · 가볍게 쉬어가는 시간</p>
       <h1 class="hero-title">매일 세 칸,<br><span class="grad-text">머리를 식히는 한 판</span></h1>
-      <p class="hero-lede">가입이나 설치 없이 브라우저에서 바로 즐기는 무료 미니게임입니다. 매일 추천되는 세 가지 게임을 가볍게 즐기고 연속 기록을 이어가 보세요.</p>
+      <p class="hero-lede">가입이나 설치 없이 브라우저에서 바로 즐기는 무료 미니게임입니다. 손과 눈으로 하는 짧은 게임 세 가지를 매일 새로 추천합니다.</p>
       <div class="chip-row hero-chips">
         <span class="chip"><span data-today-label>오늘</span></span>
         <span class="chip">퍼즐 <b data-puzzle-number>#—</b></span>
@@ -88,52 +91,52 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title" id="todayTitle">오늘의 세 칸</h2>
-        <p class="section-note">매일 추천 게임이 바뀝니다 · 하나만 풀어도 오늘 기록으로 남습니다</p>
+        <p class="section-note">매일 추천 게임이 바뀝니다 · 하나만 즐겨도 오늘 기록으로 남습니다</p>
       </div>
 
       <div class="game-grid">
-        <a class="game-card g-word" href="word.html" data-game-card="word">
+        <a class="game-card g-reflex" href="reflex.html" data-game-card="reflex" data-featured="1">
           <div class="card-top">
-            <span class="game-num">01 · 낱말</span>
+            <span class="game-num">01 · 반응</span>
             <span class="game-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16.5 16.5 2 2 3.5-4"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5z"/></svg>
             </span>
           </div>
-          <h3 class="card-title">낱말 추론</h3>
-          <p class="card-desc">3음절 낱말을 여섯 번 안에. 자모 하나하나가 힌트가 됩니다.</p>
+          <h3 class="card-title">눈치 반응</h3>
+          <p class="card-desc">신호가 켜진 순간을 노리세요. 다섯 번의 평균 반응속도가 오늘의 기록입니다.</p>
           <div class="card-foot">
-            <span class="status-pill" data-state-pill>아직 안 풀었어요</span>
-            <span class="btn btn-sm btn-ghost" data-card-cta>풀러 가기</span>
+            <span class="status-pill" data-state-pill>아직 안 했어요</span>
+            <span class="btn btn-sm btn-ghost" data-card-cta>하러 가기</span>
           </div>
         </a>
 
-        <a class="game-card g-math" href="math.html" data-game-card="math">
+        <a class="game-card g-timing" href="timing.html" data-game-card="timing" data-featured="1">
           <div class="card-top">
-            <span class="game-num">02 · 숫자</span>
+            <span class="game-num">02 · 타이밍</span>
             <span class="game-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v6h6"/><path d="M19 20v-6h-6"/><path d="M5 10a9 9 0 0 1 14 4"/><path d="M19 14A9 9 0 0 1 5 10"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
             </span>
           </div>
-          <h3 class="card-title">숫자 24</h3>
-          <p class="card-desc">주어진 숫자 네 개로 24를 만드세요. 나눗셈도 정확한 값으로만.</p>
+          <h3 class="card-title">한 칸 멈춤</h3>
+          <p class="card-desc">오가는 막대를 가운데에서 멈추세요. 회차마다 빨라지고 구간은 좁아집니다.</p>
           <div class="card-foot">
-            <span class="status-pill" data-state-pill>아직 안 풀었어요</span>
-            <span class="btn btn-sm btn-ghost" data-card-cta>풀러 가기</span>
+            <span class="status-pill" data-state-pill>아직 안 했어요</span>
+            <span class="btn btn-sm btn-ghost" data-card-cta>하러 가기</span>
           </div>
         </a>
 
-        <a class="game-card g-link" href="link.html" data-game-card="link">
+        <a class="game-card g-jump" href="jump.html" data-game-card="jump" data-featured="1">
           <div class="card-top">
-            <span class="game-num">03 · 연결</span>
+            <span class="game-num">03 · 점프</span>
             <span class="game-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M8 19V9l4-5 4 5v10"/><path d="M12 9v6"/></svg>
             </span>
           </div>
-          <h3 class="card-title">연결 찾기</h3>
-          <p class="card-desc">16개 항목을 넷씩 묶어 네 그룹을 완성하세요. 실수는 네 번까지.</p>
+          <h3 class="card-title">한 칸 점프</h3>
+          <p class="card-desc">다가오는 장애물을 넘으세요. 버틴 거리가 기록이 되고, 갈수록 빨라집니다.</p>
           <div class="card-foot">
-            <span class="status-pill" data-state-pill>아직 안 풀었어요</span>
-            <span class="btn btn-sm btn-ghost" data-card-cta>풀러 가기</span>
+            <span class="status-pill" data-state-pill>아직 안 했어요</span>
+            <span class="btn btn-sm btn-ghost" data-card-cta>하러 가기</span>
           </div>
         </a>
       </div>
@@ -148,7 +151,7 @@
             <span class="streak-num" data-streak-count>0</span>
             <span class="streak-unit">일 연속</span>
           </div>
-          <p class="streak-meta">세 문제 중 하나만 풀어도 그날 기록이 이어집니다. 기록은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+          <p class="streak-meta">세 게임 중 하나만 즐겨도 그날 기록이 이어집니다. 기록은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
           <ul class="week" data-week aria-label="최근 7일 기록"></ul>
         </div>
 
@@ -157,7 +160,7 @@
             <h2 class="panel-title">오늘의 결과</h2>
             <span class="chip">복사해서 공유</span>
           </div>
-          <p class="streak-meta">정답을 그대로 알려주지는 않고, 어디까지 풀었는지만 담아 복사합니다.</p>
+          <p class="streak-meta">정답을 그대로 알려주지는 않고, 어디까지 즐겼는지만 담아 복사합니다.</p>
           <div class="result-emoji" id="homeResult" aria-live="polite">—</div>
           <div class="panel-actions">
             <button class="btn btn-primary" type="button" id="homeShare">결과 복사</button>
@@ -168,6 +171,96 @@
       <div class="ad-block">
         <p class="ad-label">광고</p>
         <div class="ad-slot" data-slot="home" style="--ad-h:210px" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="allGames" aria-labelledby="allTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="allTitle">전체 게임</h2>
+        <p class="section-note">동적 게임 3종 · 날짜 퍼즐 3종 · 모두 무료</p>
+      </div>
+
+      <div class="game-list">
+        <a class="game-tile" href="reflex.html" data-game-card="reflex">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5z"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">눈치 반응</span><span class="kind-tag is-arcade">동적</span></span>
+            <span class="tile-desc">신호가 켜지면 탭 · 5회 평균</span>
+            <span class="tile-meta">최고 <b data-arcade-best="reflex">—</b></span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+
+        <a class="game-tile" href="timing.html" data-game-card="timing">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">한 칸 멈춤</span><span class="kind-tag is-arcade">동적</span></span>
+            <span class="tile-desc">오가는 막대를 가운데에서 · 10회</span>
+            <span class="tile-meta">최고 <b data-arcade-best="timing">—</b></span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+
+        <a class="game-tile" href="jump.html" data-game-card="jump">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M8 19V9l4-5 4 5v10"/><path d="M12 9v6"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">한 칸 점프</span><span class="kind-tag is-arcade">동적</span></span>
+            <span class="tile-desc">장애물을 넘어 버티기 · 속도 상승</span>
+            <span class="tile-meta">최고 <b data-arcade-best="jump">—</b></span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+
+        <a class="game-tile" href="word.html" data-game-card="word">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16.5 16.5 2 2 3.5-4"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">낱말 추론</span><span class="kind-tag">퍼즐</span></span>
+            <span class="tile-desc">3음절 낱말을 여섯 번 안에</span>
+            <span class="tile-meta">매일 새 문제</span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+
+        <a class="game-tile" href="math.html" data-game-card="math">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v6h6"/><path d="M19 20v-6h-6"/><path d="M5 10a9 9 0 0 1 14 4"/><path d="M19 14A9 9 0 0 1 5 10"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">숫자 24</span><span class="kind-tag">퍼즐</span></span>
+            <span class="tile-desc">네 숫자로 24 만들기 · 분수 정확</span>
+            <span class="tile-meta">매일 새 문제</span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+
+        <a class="game-tile" href="link.html" data-game-card="link">
+          <span class="tile-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">연결 찾기</span><span class="kind-tag">퍼즐</span></span>
+            <span class="tile-desc">16개 항목을 넷씩 묶기 · 실수 4회</span>
+            <span class="tile-meta">매일 새 문제</span>
+          </span>
+          <span class="tile-state" data-state-pill>아직 안 했어요</span>
+        </a>
+      </div>
+
+      <div class="link-row">
+        <a class="btn btn-ghost btn-sm" href="guide.html">게임 방법과 자주 묻는 질문</a>
+        <a class="btn btn-ghost btn-sm" href="word.html?mode=practice">낱말 자유 연습</a>
+        <a class="btn btn-ghost btn-sm" href="math.html?mode=practice">숫자 자유 연습</a>
+        <a class="btn btn-ghost btn-sm" href="link.html?mode=practice">연결 자유 연습</a>
       </div>
     </div>
   </section>
@@ -188,28 +281,22 @@
   <section class="section" aria-labelledby="whyTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="section-title" id="whyTitle">왜 매일 같은 문제인가요</h2>
-        <p class="section-note">날짜가 문제를 정합니다</p>
+        <h2 class="section-title" id="whyTitle">매일 바뀌는 세 칸</h2>
+        <p class="section-note">날짜가 추천을 정합니다</p>
       </div>
       <div class="info-grid">
         <div class="info-card">
-          <h3>모두에게 같은 판</h3>
-          <p>오늘 날짜로 문제를 만들기 때문에, 같은 날 접속한 사람은 누구나 같은 문제를 풉니다. 친구와 결과를 견주기 좋습니다.</p>
+          <h3>손과 눈으로 쉬기</h3>
+          <p>공부나 일 사이에 머리를 비우기 좋은 짧은 동적 게임을 매일 세 가지씩 새로 올립니다. 한 판은 30초에서 1분 남짓입니다.</p>
         </div>
         <div class="info-card">
-          <h3>매일 새로 열림</h3>
-          <p>매일 다음 문제가 열립니다. 지난 문제는 다시 열지 않고, 대신 자유 연습에서 무제한으로 풀 수 있습니다.</p>
+          <h3>누구에게나 같은 추천</h3>
+          <p>오늘 날짜로 추천을 정하기 때문에 같은 날 접속한 사람은 같은 세 칸을 봅니다. 친구와 점수를 견주기 좋습니다.</p>
         </div>
         <div class="info-card">
           <h3>가입·설치 없음</h3>
-          <p>계정도 앱 설치도 필요 없습니다. 기록은 이 브라우저의 저장 공간에만 남고, 브라우저 데이터를 지우면 함께 사라집니다.</p>
+          <p>계정도 앱 설치도 필요 없습니다. 최고 점수와 연속 기록은 이 브라우저의 저장 공간에만 남습니다.</p>
         </div>
-      </div>
-      <div class="link-row">
-        <a class="btn btn-ghost btn-sm" href="guide.html">게임 방법과 자주 묻는 질문</a>
-        <a class="btn btn-ghost btn-sm" href="word.html?mode=practice">낱말 자유 연습</a>
-        <a class="btn btn-ghost btn-sm" href="math.html?mode=practice">숫자 자유 연습</a>
-        <a class="btn btn-ghost btn-sm" href="link.html?mode=practice">연결 자유 연습</a>
       </div>
     </div>
   </section>
@@ -221,7 +308,7 @@
       <div class="footer-brand">
         <span class="brand-text"><span class="brand-name"><span class="wm-a">하루</span><span class="wm-em">이음</span></span></span>
       </div>
-      <p class="footer-note">가벼운 휴식, 낱말·숫자·연결 퍼즐. 문제와 화면은 모두 직접 만들어 이 사이트에서만 제공합니다.</p>
+      <p class="footer-note">가벼운 휴식, 매일 바뀌는 미니게임. 문제와 화면은 모두 직접 만들어 이 사이트에서만 제공합니다.</p>
       <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
     <div>
@@ -240,8 +327,9 @@
 </footer>
 
 <script src="assets/js/return-banner.js?v=1"></script>
-<script src="assets/js/core.js?v=1"></script>
+<script src="assets/js/core.js?v=2"></script>
 <script src="assets/js/ads.js?v=1"></script>
-<script src="assets/js/home.js?v=1"></script>
+<script src="data/games.js?v=1"></script>
+<script src="assets/js/home.js?v=2"></script>
 </body>
 </html>

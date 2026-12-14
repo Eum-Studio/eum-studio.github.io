@@ -321,6 +321,49 @@
     }
   }
 
+  /* 연속 기록·오늘 완료 수·최근 7일 요약을 화면에 다시 그립니다.
+     동적 게임이 한 판을 마친 뒤(HK.refresh)에도 같은 함수를 씁니다. */
+  function refreshSummary() {
+    var t = kstOf();
+    var s = stats(t.key);
+
+    var streakEls = document.querySelectorAll("[data-streak-count]");
+    for (var i = 0; i < streakEls.length; i++) streakEls[i].textContent = String(s.streak);
+    var bestEls = document.querySelectorAll("[data-streak-best]");
+    for (var j = 0; j < bestEls.length; j++) bestEls[j].textContent = String(s.best);
+    var doneEls = document.querySelectorAll("[data-done-today]");
+    for (var k = 0; k < doneEls.length; k++) doneEls[k].textContent = String(s.doneToday);
+
+    var weekEl = document.querySelector("[data-week]");
+    if (weekEl) {
+      var week = lastWeek(t.key);
+      var html = "";
+      for (var w = 0; w < week.length; w++) {
+        var day = week[w];
+        var dot = week[w].key === t.key ? "오늘" : (Number(week[w].key.slice(5, 7)) + "/" + Number(week[w].key.slice(8, 10)));
+        html += '<li class="week-item' + (day.done ? " is-done" : "") + (week[w].key === t.key ? " is-today" : "") + '">' +
+          '<span class="week-dot" aria-hidden="true">' + (day.done ? "✓" : "") + "</span>" +
+          '<span class="week-label">' + dot + "</span></li>";
+      }
+      weekEl.innerHTML = html;
+    }
+
+    /* 카드 상태 (홈) */
+    var cards = document.querySelectorAll("[data-game-card]");
+    for (var g = 0; g < cards.length; g++) {
+      var id = cards[g].getAttribute("data-game-card");
+      var done = s.games.indexOf(id) !== -1;
+      cards[g].setAttribute("data-state", done ? "done" : "todo");
+      var pill = cards[g].querySelector("[data-state-pill]");
+      if (pill) pill.textContent = done ? "오늘 완료" : "아직 안 했어요";
+      var btn = cards[g].querySelector("[data-card-cta]");
+      if (btn) btn.textContent = done ? "결과 다시 보기" : "하러 가기";
+    }
+
+    window.HK_PROGRESS = progress;
+    return s;
+  }
+
   function initCommon() {
     setupModeSwitch();
     bindReloadButtons();
@@ -348,41 +391,7 @@
     }
 
     /* 연속 기록 요약 (홈) */
-    var s = stats(t.key);
-    var streakEls = document.querySelectorAll("[data-streak-count]");
-    for (var k = 0; k < streakEls.length; k++) streakEls[k].textContent = String(s.streak);
-    var bestEls = document.querySelectorAll("[data-streak-best]");
-    for (var k2 = 0; k2 < bestEls.length; k2++) bestEls[k2].textContent = String(s.best);
-    var doneEls = document.querySelectorAll("[data-done-today]");
-    for (var k3 = 0; k3 < doneEls.length; k3++) doneEls[k3].textContent = String(s.doneToday);
-
-    var weekEl = document.querySelector("[data-week]");
-    if (weekEl) {
-      var week = lastWeek(t.key);
-      var html = "";
-      for (var w = 0; w < week.length; w++) {
-        var day = week[w];
-        var dot = week[w].key === t.key ? "오늘" : (Number(week[w].key.slice(5, 7)) + "/" + Number(week[w].key.slice(8, 10)));
-        html += '<li class="week-item' + (day.done ? " is-done" : "") + (week[w].key === t.key ? " is-today" : "") + '">' +
-          '<span class="week-dot" aria-hidden="true">' + (day.done ? "✓" : "") + "</span>" +
-          '<span class="week-label">' + dot + "</span></li>";
-      }
-      weekEl.innerHTML = html;
-    }
-
-    /* 카드 상태 (홈) */
-    var cards = document.querySelectorAll("[data-game-card]");
-    for (var g = 0; g < cards.length; g++) {
-      var id = cards[g].getAttribute("data-game-card");
-      var done = s.games.indexOf(id) !== -1;
-      cards[g].setAttribute("data-state", done ? "done" : "todo");
-      var pill = cards[g].querySelector("[data-state-pill]");
-      if (pill) pill.textContent = done ? "오늘 완료" : "아직 안 풀었어요";
-      var btn = cards[g].querySelector("[data-card-cta]");
-      if (btn) btn.textContent = done ? "결과 다시 보기" : "풀러 가기";
-    }
-
-    window.HK_PROGRESS = progress;
+    refreshSummary();
   }
 
   window.HK = {
@@ -393,6 +402,7 @@
     shuffle: shuffle,
     stats: stats,
     markDone: markDone,
+    refresh: refreshSummary,
     lastWeek: lastWeek,
     dayBefore: dayBefore,
     sound: { play: play, enabled: soundEnabled, set: setSound },

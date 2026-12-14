@@ -134,22 +134,22 @@ window.HK_AD_CONFIG = {
     },
     modal: {
       eyebrow: "하루 더",
-      title: "연습 모드는 지금도 열려 있어요",
-      text: "오늘 게임을 마쳤다면, 새 문제를 무제한으로 풀 수 있습니다.",
-      label: "연습 모드 열기",
-      href: "index.html#todayTitle"
+      title: "다른 게임도 지금 열려 있어요",
+      text: "오늘의 세 칸을 마쳤다면 전체 게임에서 다른 게임을 골라 보세요.",
+      label: "전체 게임 보기",
+      href: "index.html#allGames"
     },
     side: {
-      eyebrow: "다른 칸도 가볍게",
-      title: "숫자 24와 연결 찾기도 열려 있어요",
-      text: "오늘 문제는 모두에게 같습니다. 세 칸 중 하나만 풀어도 기록이 남습니다.",
-      label: "다른 게임 보기",
-      href: "index.html#todayTitle"
+      eyebrow: "다른 게임도 가볍게",
+      title: "눈치 반응·타이밍·점프가 열려 있어요",
+      text: "세 칸 중 하나만 즐겨도 그날 기록이 남습니다.",
+      label: "전체 게임 보기",
+      href: "index.html#allGames"
     },
     info: {
-      eyebrow: "오늘의 퍼즐",
+      eyebrow: "오늘의 게임",
       title: "새 게임은 매일 새로 열립니다",
-      text: "낱말·숫자·연결 세 문제를 오늘 날짜로 만들고, 모두에게 같은 문제를 냅니다.",
+      text: "동적 게임 세 가지를 매일 새로 올리고, 날짜 퍼즐은 모두에게 같은 문제를 냅니다.",
       label: "오늘의 퍼즐로",
       href: "index.html"
     }

@@ -366,6 +366,10 @@ img, svg { max-width: 100%; }
 .ad-slot[data-ad-state="filled"] { border-style: solid; border-color: var(--line); background: #fff; }
 
 .ad-block { margin: 26px 0; }
+/* 게임 화면 광고: 데스크톱은 우측 사이드바 하단, 모바일은 게임 보드·입력 아래 */
+.side-ad-block { margin: 0; }
+.side-ad { --ad-h: 90px; }
+@media (min-width: 900px) { .side-ad { --ad-h: 140px; } }
 .ad-label {
   margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em;
   color: var(--muted); text-transform: uppercase;

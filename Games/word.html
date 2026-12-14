@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>낱말 추론 — 오늘의 3음절 낱말 퍼즐 | 하루이음</title>
+<meta name="description" content="3음절 낱말을 여섯 번 안에 맞히는 데일리 낱말 퍼즐. 자모 단위로 자리와 포함 여부를 알려주고, 카테고리 힌트와 자유 연습을 제공합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://prize7777777.github.io/Games/word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="하루이음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="낱말 추론 — 오늘의 3음절 낱말 퍼즐 | 하루이음">
+<meta property="og:description" content="3음절 낱말을 여섯 번 안에. 자모 하나하나가 힌트가 되는 데일리 낱말 퍼즐입니다.">
+<meta property="og:url" content="https://prize7777777.github.io/Games/word.html">
+<meta property="og:image" content="https://prize7777777.github.io/Games/assets/img/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<meta name="google-adsense-account" content="ca-pub-4659740942773066">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4659740942773066" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body data-game="word">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="하루이음 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="하루이음 로고">
+        <defs><linearGradient id="hkBrandG" x1="2" y1="1" x2="38" y2="39" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#4f46e5"/><stop offset=".52" stop-color="#7c5cf7"/><stop offset="1" stop-color="#22b8cf"/>
+        </linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#hkBrandG)"/>
+        <rect x="8.5" y="8.5" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".96"/>
+        <rect x="22.1" y="8.5" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".58"/>
+        <rect x="8.5" y="22.1" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".58"/>
+        <rect x="22.1" y="22.1" width="9.4" height="9.4" rx="2.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="3 2.2" opacity=".92"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><span class="wm-a">하루</span><span class="wm-em">이음</span></span>
+        <span class="brand-sub">매일 세 칸 퍼즐</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <div class="nav-scroll">
+        <a href="index.html">오늘의 퍼즐</a>
+        <a href="word.html" aria-current="page">낱말</a>
+        <a href="math.html">숫자</a>
+        <a href="link.html">연결</a>
+        <a href="guide.html">이용안내</a>
+      </div>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="효과음 끄기"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="game-page">
+  <div class="wrap game-shell">
+    <div class="game-main">
+      <div class="game-head">
+        <div class="game-head-top">
+          <span class="game-kicker"><span class="dot"></span>낱말 퍼즐 <span data-puzzle-number>#—</span></span>
+          <div class="mode-switch">
+            <span class="is-on" data-mode-label>오늘의 퍼즐</span>
+            <a href="word.html?mode=practice">자유 연습</a>
+          </div>
+        </div>
+        <h1 class="game-title">3음절 낱말을 맞혀 보세요</h1>
+        <p class="game-sub">여섯 번의 기회. 자모가 제자리에 있으면 초록, 다른 자리에 있으면 노랑입니다.</p>
+      </div>
+
+      <div class="board" aria-label="낱말 퍼즐 보드">
+        <div class="board-top">
+          <span class="board-hint" id="wordHint">힌트: —</span>
+          <span class="board-tries" data-today-label>오늘</span>
+        </div>
+
+        <div class="word-grid" id="wordGrid" aria-live="polite" aria-label="추측 기록"></div>
+
+        <form class="guess-form" id="guessForm" autocomplete="off">
+          <label class="sr-only" for="guessInput">3음절 낱말</label>
+          <input id="guessInput" name="guess" type="text" inputmode="text" lang="ko" maxlength="6"
+                 placeholder="3음절 낱말" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn btn-primary" id="guessSubmit" type="submit">확인</button>
+        </form>
+
+        <p class="word-status" id="wordStatus" aria-live="polite"></p>
+
+        <p class="practice-note" id="practiceNote" hidden>
+          <span>자유 연습 모드입니다. 여기서 푼 결과는 연속 기록에 반영되지 않아요.</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="newPuzzleBtn">새 낱말</button>
+        </p>
+      </div>
+
+      <section class="howto" aria-labelledby="howtoTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="howtoTitle">이렇게 풉니다</h2>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>1. 카테고리 힌트부터</h3>
+            <p>정답은 언제나 3음절 보통명사입니다. 힌트로 동물·음식·사물·장소·자연 중 하나가 먼저 보입니다.</p>
+          </div>
+          <div class="howto-card">
+            <h3>2. 자모 세 칸을 읽으세요</h3>
+            <p>초성·중성·종성을 따로 비교합니다. 초록은 자리까지 맞음, 노랑은 자리는 다르지만 정답에 그 자모가 들어 있음, 회색은 없음입니다.</p>
+          </div>
+          <div class="howto-card">
+            <h3>3. 낱말은 자유롭게</h3>
+            <p>정답 목록에 없는 낱말도 추측으로 넣을 수 있습니다. 다만 같은 낱말을 두 번 넣을 수는 없습니다.</p>
+          </div>
+          <div class="howto-card">
+            <h3>4. 기록은 이 기기에만</h3>
+            <p>오늘 푼 기록은 이 브라우저에 저장됩니다. 접속을 끊어도 이어서 할 수 있지만, 다른 기기와 공유되지는 않습니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="game-side" aria-label="오늘의 기록">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">오늘의 기록</h2>
+          <span class="chip">연속 <b data-streak-count>0</b>일</span>
+        </div>
+        <p class="streak-meta">세 문제 중 하나만 풀어도 이어집니다. 최고 기록 <b data-streak-best>0</b>일.</p>
+        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
+        <div class="panel-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="reopenResult">결과 카드 다시 보기</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">다른 칸</h2>
+        <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="math.html">숫자 24</a>
+          <a class="btn btn-ghost btn-sm" href="link.html">연결 찾기</a>
+          <a class="btn btn-ghost btn-sm" href="word.html?mode=practice">자유 연습</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="resultModal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <button class="modal-close" type="button" data-modal-close aria-label="닫기">✕</button>
+    <p class="modal-eyebrow" id="resultEyebrow">낱말 퍼즐</p>
+    <h2 class="modal-title" id="resultTitle">정답이에요!</h2>
+    <div class="result-emoji" id="resultEmoji" aria-live="polite"></div>
+    <p class="result-line" id="resultLine"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" id="shareBtn" data-modal-focus>결과 복사</button>
+      <a class="btn btn-ghost" href="index.html">다른 퍼즐</a>
+    </div>
+    <div class="ad-slot modal-ad" style="--ad-h:180px" data-slot="modal" aria-hidden="true"></div>
+    <p class="modal-foot">게임 화면과 입력 영역에는 광고가 없습니다.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-text"><span class="brand-name"><span class="wm-a">하루</span><span class="wm-em">이음</span></span></span>
+      </div>
+      <p class="footer-note">매일 세 칸, 낱말·숫자·연결 퍼즐. 문제와 화면은 모두 직접 만들어 이 사이트에서만 제공합니다.</p>
+      <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <div>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="guide.html">이용안내</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+      </nav>
+      <div class="sibling-links">
+        <a href="https://prize7777777.github.io/Blog/">기준이음 · 생활 정보</a>
+        <a href="https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ">피치 쇼츠</a>
+      </div>
+      <p class="footer-copy">© 2026 하루이음. 문제·화면·효과음은 자체 제작입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/return-banner.js?v=1"></script>
+<script src="assets/js/core.js?v=1"></script>
+<script src="assets/js/ads.js?v=1"></script>
+<script src="data/words.js?v=1"></script>
+<script src="assets/js/word.js?v=1"></script>
+</body>
+</html>

@@ -67,3 +67,27 @@ https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 - 이 속성에서 `sitemap.xml` 제출(2026-12-14). 기존 `/Blog/sitemap.xml`·`/Prize/sitemap.xml` 행은 상태가 `가져올 수 없음`으로 남아 있어 며칠 뒤 재확인 필요.
 - 색인 생성 요청: `https://prize7777777.github.io/`, `/Blog/`, `/Prize/` 세 주소 모두 "우선순위 크롤링 대기열에 추가됨".
 - Google·Bing의 `ping?sitemap=` 엔드포인트는 **종료됨**(Google 404, Bing 410). 색인 통보는 Search Console URL 검사 + IndexNow로 한다.
+
+## 2026-12-14 배포 — 4번째 서비스 `하루이음`(`/Games/`) 연동
+
+| 항목 | 값 |
+|---|---|
+| 서비스 | **하루이음** — 데일리 미니게임(낱말 추론·숫자 24·연결 찾기), 로컬 `sites/daily-games/` |
+| 배포 위치 | 이 저장소의 **`Games/` 디렉터리** (별도 저장소 없이 `https://prize7777777.github.io/Games/`) |
+| 허브 | 4번째 카드(`DAILY GAMES · 데일리 미니게임`, 링크 `/Games/`) + 상단 내비 `하루이음` + 바로 가기 4번째 열 |
+| 통합 sitemap | `build_hub.py`가 `Games/sitemap.xml`에서 **대표 4개 URL**(`/Games/`, `word.html`, `math.html`, `link.html`)만 골라 넣는다 → 총 **41 URL** |
+| robots | `Sitemap: .../Games/sitemap.xml` 한 줄 추가 (4줄) |
+| 연동 방향 | 허브 → 하루이음은 카드·내비·바로 가기 링크. **하루이음 → CBT 링크는 두지 않고**, CBT 결과 화면에서 `?from=cbt`로 넘어온 방문자에게만 하루이음이 복귀 배너를 띄운다 |
+
+### 배포 절차 (하루이음을 고칠 때)
+
+```bash
+cd sites/daily-games
+python3 verify.py --browser            # 통과 확인
+cd ../root-hub
+cp -r ../daily-games/{*.html,assets,data,sitemap.xml,robots.txt,site.webmanifest,ads.txt} Games/
+python3 build_hub.py                   # 통합 sitemap·robots 재생성
+git add -A && git commit -m "feat(games): 하루이음 배포" && git push
+```
+
+- `Games/`에는 배포 산출물만 둔다. `verify.py`·`set_base.py`·`SOLUTIONS.md`·`benchmark_notes.md`·`DEPLOY.md` 같은 제작용 파일은 올리지 않는다(정답 유출 방지).

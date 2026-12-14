@@ -16,9 +16,14 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://prize7777777.github.io"
+# (이름, sitemap 경로, 통합본에 올릴 경로 필터)
+# 하루이음은 대표 4개 URL(홈·낱말·숫자·연결)만 통합 sitemap에 올리고,
+# 나머지 안내·정책 페이지는 /Games/sitemap.xml 이 담당한다.
 SOURCES = [
-    ("Prize", os.path.join(ROOT, "..", "cert-cbt", "sitemap.xml")),
-    ("Blog", os.path.join(ROOT, "..", "info-blog", "sitemap.xml")),
+    ("Prize", os.path.join(ROOT, "..", "cert-cbt", "sitemap.xml"), None),
+    ("Blog", os.path.join(ROOT, "..", "info-blog", "sitemap.xml"), None),
+    ("Games", os.path.join(ROOT, "Games", "sitemap.xml"),
+     ["/", "/word.html", "/math.html", "/link.html"]),
 ]
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -46,8 +51,11 @@ def main():
     today = datetime.date.today().isoformat()
     rows = [{"loc": SITE + "/", "lastmod": today, "changefreq": "weekly", "priority": "1.0"}]
     seen = {rows[0]["loc"]}
-    for name, path in SOURCES:
+    for name, path, keep in SOURCES:
         items = read_sitemap(path)
+        if keep is not None:
+            prefix = SITE + "/" + name
+            items = [it for it in items if it["loc"].replace(prefix, "", 1) in keep]
         added = 0
         for it in items:
             if it["loc"] in seen:
@@ -71,8 +79,9 @@ Allow: /
 # 하위 사이트 sitemap (각 사이트 빌드가 생성)
 Sitemap: %(s)s/Prize/sitemap.xml
 Sitemap: %(s)s/Blog/sitemap.xml
+Sitemap: %(s)s/Games/sitemap.xml
 
-# 호스트 통합 sitemap (위 두 개 + 루트를 합친 것)
+# 호스트 통합 sitemap (위 세 개 + 루트를 합친 것)
 Sitemap: %(s)s/sitemap.xml
 """ % {"s": SITE}
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(robots)

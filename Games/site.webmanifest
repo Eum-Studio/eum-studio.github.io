@@ -1,0 +1,19 @@
+{
+  "name": "하루이음 — 매일 세 칸 퍼즐",
+  "short_name": "하루이음",
+  "description": "매일 자정 새로 열리는 낱말·숫자·연결 데일리 퍼즐",
+  "lang": "ko-KR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6ff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

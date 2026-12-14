@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="하루이음">
+  <defs>
+    <linearGradient id="favG" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset=".52" stop-color="#7c5cf7"/>
+      <stop offset="1" stop-color="#22b8cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#favG)"/>
+  <rect x="13.5" y="13.5" width="15" height="15" rx="4.2" fill="#ffffff" opacity=".96"/>
+  <rect x="35.5" y="13.5" width="15" height="15" rx="4.2" fill="#ffffff" opacity=".58"/>
+  <rect x="13.5" y="35.5" width="15" height="15" rx="4.2" fill="#ffffff" opacity=".58"/>
+  <rect x="35.5" y="35.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="4.4 3.2" opacity=".92"/>
+</svg>

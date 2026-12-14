@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="하루이음 — 매일 세 칸 퍼즐">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7f4ff"/>
+      <stop offset=".55" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eefbfd"/>
+    </linearGradient>
+    <linearGradient id="ogBrand" x1="120" y1="120" x2="620" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset=".5" stop-color="#7c5cf7"/>
+      <stop offset="1" stop-color="#22b8cf"/>
+    </linearGradient>
+    <linearGradient id="ogMark" x1="820" y1="170" x2="1090" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset=".55" stop-color="#7c5cf7"/>
+      <stop offset="1" stop-color="#22b8cf"/>
+    </linearGradient>
+    <radialGradient id="ogGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c5cf7" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7c5cf7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <circle cx="1010" cy="150" r="320" fill="url(#ogGlow)"/>
+  <circle cx="230" cy="560" r="260" fill="url(#ogGlow)" opacity=".7"/>
+
+  <g transform="translate(120,150)">
+    <rect width="96" height="96" rx="26" fill="url(#ogMark)"/>
+    <rect x="20" y="20" width="22" height="22" rx="6" fill="#ffffff" opacity=".96"/>
+    <rect x="54" y="20" width="22" height="22" rx="6" fill="#ffffff" opacity=".58"/>
+    <rect x="20" y="54" width="22" height="22" rx="6" fill="#ffffff" opacity=".58"/>
+    <rect x="54" y="54" width="22" height="22" rx="6" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 3.6" opacity=".92"/>
+  </g>
+
+  <text x="120" y="330" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="86" font-weight="800" fill="url(#ogBrand)" letter-spacing="-3">하루이음</text>
+  <text x="120" y="412" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="46" font-weight="700" fill="#12142b" letter-spacing="-1.4">매일 세 칸, 머리를 깨우는 10분</text>
+  <text x="120" y="474" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="27" font-weight="500" fill="#565c80">낱말 · 숫자 · 연결 — 하루 세 문제, 모두에게 같은 정답</text>
+
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="24" font-weight="700">
+    <rect x="120" y="516" width="150" height="52" rx="26" fill="#ffffff" stroke="#e2e1f3"/>
+    <text x="195" y="550" text-anchor="middle" fill="#3b34b8">낱말 퍼즐</text>
+    <rect x="286" y="516" width="150" height="52" rx="26" fill="#ffffff" stroke="#e2e1f3"/>
+    <text x="361" y="550" text-anchor="middle" fill="#0e7490">숫자 퍼즐</text>
+    <rect x="452" y="516" width="150" height="52" rx="26" fill="#ffffff" stroke="#e2e1f3"/>
+    <text x="527" y="550" text-anchor="middle" fill="#b45309">연결 퍼즐</text>
+  </g>
+
+  <g transform="translate(800,120)" opacity=".95">
+    <rect width="290" height="392" rx="26" fill="#ffffff" stroke="#e6e5f4"/>
+    <g transform="translate(26,30)" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#12142b">
+      <rect x="0" y="0" width="72" height="72" rx="16" fill="#eeecfd"/>
+      <text x="36" y="50" text-anchor="middle">떡</text>
+      <rect x="84" y="0" width="72" height="72" rx="16" fill="#eeecfd"/>
+      <text x="120" y="50" text-anchor="middle">볶</text>
+      <rect x="168" y="0" width="72" height="72" rx="16" fill="#d6f5f8"/>
+      <text x="204" y="50" text-anchor="middle">이</text>
+      <rect x="0" y="84" width="72" height="72" rx="16" fill="#e6f6ee"/>
+      <text x="36" y="134" text-anchor="middle">김</text>
+      <rect x="84" y="84" width="72" height="72" rx="16" fill="#fdf3df"/>
+      <text x="120" y="134" text-anchor="middle">치</text>
+      <rect x="168" y="84" width="72" height="72" rx="16" fill="#eeecfd"/>
+      <text x="204" y="134" text-anchor="middle">전</text>
+    </g>
+    <text x="26" y="250" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="21" font-weight="700" fill="#6b7092">오늘의 퍼즐</text>
+    <text x="26" y="290" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="34" font-weight="800" fill="#4f46e5">#348</text>
+    <rect x="26" y="316" width="238" height="46" rx="23" fill="#4f46e5"/>
+    <text x="145" y="347" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="21" font-weight="700" fill="#ffffff">가입 없이 바로 풀기</text>
+  </g>
+</svg>

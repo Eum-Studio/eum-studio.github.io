@@ -49,3 +49,21 @@ https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 ## 참고: 네이버 로그인 차단
 
 원격 브라우저는 네이버 로그인에서 **"이 환경에서는 로그인할 수 없어요"**(자동화/안전하지 않은 환경 의심)로 차단되어, 비밀번호·QR 로그인 모두 실패했습니다. 그래서 서치어드바이저 작업(사이트 등록·소유확인·사이트맵 제출)은 사용자가 폰에서 수행했고, 토큰 반영·빌드·배포·검증은 이 작업에서 처리했습니다. 다음에 같은 일이 있으면 처음부터 사용자 폰에서 등록을 받는 편이 빠릅니다.
+
+## 2026-12-14 배포 — GA4 태그 + 포털 노출 SEO + IndexNow
+
+| 항목 | 값 |
+|---|---|
+| 커밋 | `ce7ba21` — `feat(analytics,seo): GA4 태그(G-CE0N0MQ63E) 삽입 + title 브랜드 우선·keywords·WebSite JSON-LD 정비` |
+| GA4 | 속성 `이음 통합 웹`(계정 `이음`), 웹 스트림 `이음 통합`, 측정 ID `G-CE0N0MQ63E`. 허브 `<head>`에 gtag.js 직접 삽입 |
+| title | `기출이음 · 기준이음 — 공인중개사 기출 CBT와 생활 제도 정보` (브랜드 우선) + `og:title`·`og:site_name` 동일 |
+| keywords | `기출이음, 기준이음, 공인중개사 기출문제, 기출문제 CBT, 생활법률, 제도 정보` |
+| JSON-LD | `WebSite` name `기출이음 · 기준이음`, description을 통합 허브 문구로 교체 (ItemList는 유지) |
+| IndexNow | 키 파일 `73ba1530b4b331a1c4fd6fd880718d37.txt`(호스트 루트)로 Bing·IndexNow 참여 엔진에 변경 통보 |
+
+### 검색엔진 콘솔 (2026-12-14)
+
+- Search Console에 **`https://prize7777777.github.io/` URL 접두어 속성 신규 추가**, 소유확인은 **Google 애널리틱스(GA4)** 방법으로 자동 확인됨. → gtag.js를 지우면 소유확인이 풀리므로 태그를 유지해야 함.
+- 이 속성에서 `sitemap.xml` 제출(2026-12-14). 기존 `/Blog/sitemap.xml`·`/Prize/sitemap.xml` 행은 상태가 `가져올 수 없음`으로 남아 있어 며칠 뒤 재확인 필요.
+- 색인 생성 요청: `https://prize7777777.github.io/`, `/Blog/`, `/Prize/` 세 주소 모두 "우선순위 크롤링 대기열에 추가됨".
+- Google·Bing의 `ping?sitemap=` 엔드포인트는 **종료됨**(Google 404, Bing 410). 색인 통보는 Search Console URL 검사 + IndexNow로 한다.

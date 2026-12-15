@@ -1034,3 +1034,36 @@ img, svg { max-width: 100%; }
 }
 /* 고정 헤더가 보드를 가리지 않도록 스크롤 여백을 준다 */
 .board { scroll-margin-top: 104px; }
+
+/* ==========================================================================
+   2026-12-16 — 동적 게임 3종 추가 (한 줄 받기 · 세 길 피하기 · 한 바퀴 도약)
+   --------------------------------------------------------------------------
+   * 카드 그라데이션과 아이콘 색만 게임별로 다릅니다. 무대·HUD·광고 규칙은 동일합니다.
+   * 드래그로 조작하는 게임은 무대 위 스크롤을 잠가 손맛을 지킵니다.
+   ========================================================================== */
+.g-catch { --card-grad: linear-gradient(90deg, #22e0d0, #7c8cf7); }
+.g-dodge { --card-grad: linear-gradient(90deg, #7c5cf7, #ff8a5b); }
+.g-orbit { --card-grad: linear-gradient(90deg, #4f46e5, #22b8cf); }
+.g-catch .game-icon { color: #0e7490; border-color: rgba(34, 224, 208, .28); }
+.g-dodge .game-icon { color: #5b3bd6; border-color: rgba(255, 138, 91, .3); }
+.g-orbit .game-icon { color: #3730a3; border-color: rgba(79, 70, 229, .26); }
+
+.arcade-stage--drag .arcade-canvas { touch-action: none; }
+
+/* 전체 게임 목록의 묶음 제목(동적 게임 / 날짜 퍼즐) */
+.game-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 18px 0 10px;
+  scroll-margin-top: 96px;
+}
+.game-group:first-of-type { margin-top: 2px; }
+.game-group-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.game-group-note { font-size: 11.5px; font-weight: 700; color: var(--muted); }

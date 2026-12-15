@@ -14,7 +14,10 @@ window.HKX = (function () {
   var FORMAT = {
     reflex: function (v) { return Math.round(v) + "ms"; },
     timing: function (v) { return Math.round(v) + "점"; },
-    jump: function (v) { return Math.round(v) + "m"; }
+    jump: function (v) { return Math.round(v) + "m"; },
+    catch: function (v) { return Math.round(v) + "개"; },
+    dodge: function (v) { return Math.round(v) + "m"; },
+    orbit: function (v) { return Math.round(v) + "개"; }
   };
   var reduced = false;
   try {

@@ -11,6 +11,29 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-16 두 번째 3종) ---- */
+  {
+    id: "catch", title: "한 줄 받기", file: "catch.html",
+    kind: "arcade", mechanism: "받기", unit: "개", mode: "max",
+    added: "2026-12-16", accent: "g-catch",
+    tagline: "떨어지는 공을 받침대로",
+    desc: "좌우로 움직이는 받침대로 떨어지는 공을 튕겨 올립니다. 받침대에 맞은 위치에 따라 각도가 달라집니다."
+  },
+  {
+    id: "dodge", title: "세 길 피하기", file: "dodge.html",
+    kind: "arcade", mechanism: "회피", unit: "m", mode: "max",
+    added: "2026-12-16", accent: "g-dodge",
+    tagline: "세 갈래 길에서 벽 피하기",
+    desc: "세 갈래 길로 내려오는 벽을 좌우로 자리를 옮겨 피합니다. 버틴 거리가 기록이 됩니다."
+  },
+  {
+    id: "orbit", title: "한 바퀴 도약", file: "orbit.html",
+    kind: "arcade", mechanism: "도약", unit: "개", mode: "max",
+    added: "2026-12-16", accent: "g-orbit",
+    tagline: "궤도에서 벽 넘어 도약",
+    desc: "중심핵 둘레를 도는 별을 탭으로 바깥 궤도에 띄워 벽을 넘습니다. 넘어간 벽의 수가 기록입니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-15 첫 3종) ---- */
   {
     id: "reflex", title: "눈치 반응", file: "reflex.html",

@@ -17,13 +17,14 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://eum-studio.github.io"
 # (이름, sitemap 경로, 통합본에 올릴 경로 필터)
-# 하루이음은 대표 7개 URL(홈·동적 3종·퍼즐 3종)만 통합 sitemap에 올리고,
+# 하루이음은 대표 URL(홈·동적 게임·퍼즐)만 통합 sitemap에 올리고,
 # 나머지 안내·정책 페이지는 /Games/sitemap.xml 이 담당한다.
 SOURCES = [
     ("Prize", os.path.join(ROOT, "..", "cert-cbt", "sitemap.xml"), None),
     ("Blog", os.path.join(ROOT, "..", "info-blog", "sitemap.xml"), None),
     ("Games", os.path.join(ROOT, "Games", "sitemap.xml"),
-     ["/", "/reflex.html", "/timing.html", "/jump.html",
+     ["/", "/catch.html", "/dodge.html", "/orbit.html",
+      "/reflex.html", "/timing.html", "/jump.html",
       "/word.html", "/math.html", "/link.html"]),
 ]
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"

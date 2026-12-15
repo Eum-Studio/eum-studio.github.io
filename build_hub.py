@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""상위 허브(Prize7777777.github.io) 통합 빌드.
+"""상위 허브(eum-studio.github.io) 통합 빌드.
 
 - sitemap.xml : 루트 1 + /Prize/sitemap.xml + /Blog/sitemap.xml 의 URL 을 합쳐 만든다.
 - robots.txt  : 통합 sitemap 과 하위 사이트 sitemap 을 함께 알린다.
@@ -15,7 +15,7 @@ import os
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://prize7777777.github.io"
+SITE = "https://eum-studio.github.io"
 # (이름, sitemap 경로, 통합본에 올릴 경로 필터)
 # 하루이음은 대표 7개 URL(홈·동적 3종·퍼즐 3종)만 통합 sitemap에 올리고,
 # 나머지 안내·정책 페이지는 /Games/sitemap.xml 이 담당한다.

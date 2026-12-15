@@ -264,7 +264,7 @@
     var nums = currentStart.join(" ");
     var head = "하루이음 숫자 " + (practice ? "(연습)" : "#" + puzzleNumber) + " — " +
       (won ? "성공 " + history.length + "수" : "미완");
-    return head + "\n" + nums + "\nhttps://prize7777777.github.io/Games/math.html";
+    return head + "\n" + nums + "\nhttps://eum-studio.github.io/Games/math.html";
   }
 
   function showResult() {

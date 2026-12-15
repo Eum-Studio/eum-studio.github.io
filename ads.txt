@@ -1,4 +1,4 @@
-# ads.txt — prize7777777.github.io (호스트 루트)
+# ads.txt — eum-studio.github.io (호스트 루트)
 #
 # 크롤러와 광고 플랫폼은 경로가 아니라 호스트 루트의 /ads.txt 만 읽습니다.
 # 그래서 /Prize/ (기출이음)와 /Blog/ (기준이음)의 광고도 이 파일 한 곳에서 관리합니다.

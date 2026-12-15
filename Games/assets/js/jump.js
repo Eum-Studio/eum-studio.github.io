@@ -136,7 +136,7 @@
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("jump", res.best)),
       share: "하루이음 한 칸 점프 #" + t.number + " — " + meters + "m (" + grade + ")\n" +
         "최고 " + HKX.format("jump", res.best) + "\n" +
-        "https://prize7777777.github.io/Games/jump.html",
+        "https://eum-studio.github.io/Games/jump.html",
       replay: startRun,
       sound: crashed ? "wrong" : "win"
     });

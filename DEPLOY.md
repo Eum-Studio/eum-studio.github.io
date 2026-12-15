@@ -1,14 +1,14 @@
-# prize7777777.github.io — 루트 허브 사이트 배포 기록
+# eum-studio.github.io — 루트 허브 사이트 배포 기록
 
-작성 2026-12-13. 네이버 서치어드바이저가 **사이트를 호스트 단위(`https://prize7777777.github.io`)로 등록**하기 때문에 만든 루트 페이지입니다. 본체(공인중개사 기출 CBT)는 `https://prize7777777.github.io/Prize/` (저장소 `Prize7777777/Prize`, 로컬 `sites/cert-cbt/`)에 있습니다.
+작성 2026-12-13. 네이버 서치어드바이저가 **사이트를 호스트 단위(`https://eum-studio.github.io`)로 등록**하기 때문에 만든 루트 페이지입니다. 본체(공인중개사 기출 CBT)는 `https://eum-studio.github.io/Prize/` (저장소 `Eum-Studio/Prize`, 로컬 `sites/cert-cbt/`)에 있습니다.
 
 ## 저장소
 
 | 항목 | 값 |
 |---|---|
-| 저장소 | https://github.com/Prize7777777/Prize7777777.github.io (public, `main`) |
+| 저장소 | https://github.com/Eum-Studio/eum-studio.github.io (public, `main`) |
 | Pages | `Deploy from a branch` · `main` · `/(root)` · HTTPS 강제 `true` |
-| 배포 URL | https://prize7777777.github.io/ |
+| 배포 URL | https://eum-studio.github.io/ |
 | 로컬 경로 | `sites/root-hub/` |
 
 ## 파일
@@ -17,12 +17,12 @@
 - `build_hub.py` — 하위 두 사이트의 `sitemap.xml`을 읽어 호스트 통합 `sitemap.xml`과 `robots.txt`를 다시 씁니다(새 글 배포 후 한 번 실행)
 - `sitemap.xml` — 루트 1 + `/Prize/` 14 + `/Blog/` 21 = **36 URL** 통합
 - `robots.txt` — `Allow: /` + `Sitemap:` 3줄(통합·`/Prize/`·`/Blog/`)
-- `ads.txt` — 호스트 루트용. AdSense 승인 후 pub-ID 한 곳(`prize7777777.github.io/ads.txt`)만 채우면 `/Prize/`·`/Blog/` 모두에 적용
+- `ads.txt` — 호스트 루트용. AdSense 승인 후 pub-ID 한 곳(`eum-studio.github.io/ads.txt`)만 채우면 `/Prize/`·`/Blog/` 모두에 적용
 - `.nojekyll` — Jekyll 처리 없이 그대로 배포
 
 ## 네이버 서치어드바이저
 
-- 등록 단위: **호스트** `https://prize7777777.github.io` (경로 입력은 받지 않고 호스트로 정규화됨)
+- 등록 단위: **호스트** `https://eum-studio.github.io` (경로 입력은 받지 않고 호스트로 정규화됨)
 - 소유확인: **HTML 태그** 방식
   - 토큰 `cbdb818aa2982820022f46deac7fc4cd27b72416`
   - 루트 `index.html`(이 사이트)과 `/Prize/index.html`(cert-cbt의 `build.py` `VERIFY["naver"]`) **양쪽에 동일 토큰** 반영
@@ -33,11 +33,11 @@
 ## 검증(2026-12-13 12:08 KST)
 
 ```
-https://prize7777777.github.io/                 200  (naver-site-verification 메타 노출)
-https://prize7777777.github.io/robots.txt       200
-https://prize7777777.github.io/sitemap.xml      200  (loc 36개 — Prize 14 + Blog 21 + 루트)
-https://prize7777777.github.io/Prize/           200
-https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
+https://eum-studio.github.io/                 200  (naver-site-verification 메타 노출)
+https://eum-studio.github.io/robots.txt       200
+https://eum-studio.github.io/sitemap.xml      200  (loc 36개 — Prize 14 + Blog 21 + 루트)
+https://eum-studio.github.io/Prize/           200
+https://eum-studio.github.io/Prize/sitemap.xml 200 (loc 14개)
 ```
 
 ## 재빌드가 필요할 때
@@ -63,9 +63,9 @@ https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 
 ### 검색엔진 콘솔 (2026-12-14)
 
-- Search Console에 **`https://prize7777777.github.io/` URL 접두어 속성 신규 추가**, 소유확인은 **Google 애널리틱스(GA4)** 방법으로 자동 확인됨. → gtag.js를 지우면 소유확인이 풀리므로 태그를 유지해야 함.
+- Search Console에 **`https://eum-studio.github.io/` URL 접두어 속성 신규 추가**, 소유확인은 **Google 애널리틱스(GA4)** 방법으로 자동 확인됨. → gtag.js를 지우면 소유확인이 풀리므로 태그를 유지해야 함.
 - 이 속성에서 `sitemap.xml` 제출(2026-12-14). 기존 `/Blog/sitemap.xml`·`/Prize/sitemap.xml` 행은 상태가 `가져올 수 없음`으로 남아 있어 며칠 뒤 재확인 필요.
-- 색인 생성 요청: `https://prize7777777.github.io/`, `/Blog/`, `/Prize/` 세 주소 모두 "우선순위 크롤링 대기열에 추가됨".
+- 색인 생성 요청: `https://eum-studio.github.io/`, `/Blog/`, `/Prize/` 세 주소 모두 "우선순위 크롤링 대기열에 추가됨".
 - Google·Bing의 `ping?sitemap=` 엔드포인트는 **종료됨**(Google 404, Bing 410). 색인 통보는 Search Console URL 검사 + IndexNow로 한다.
 
 ## 2026-12-14 배포 — 4번째 서비스 `하루이음`(`/Games/`) 연동
@@ -73,7 +73,7 @@ https://prize7777777.github.io/Prize/sitemap.xml 200 (loc 14개)
 | 항목 | 값 |
 |---|---|
 | 서비스 | **하루이음** — 데일리 미니게임(낱말 추론·숫자 24·연결 찾기), 로컬 `sites/daily-games/` |
-| 배포 위치 | 이 저장소의 **`Games/` 디렉터리** (별도 저장소 없이 `https://prize7777777.github.io/Games/`) |
+| 배포 위치 | 이 저장소의 **`Games/` 디렉터리** (별도 저장소 없이 `https://eum-studio.github.io/Games/`) |
 | 허브 | 4번째 카드(`DAILY GAMES · 데일리 미니게임`, 링크 `/Games/`) + 상단 내비 `하루이음` + 바로 가기 4번째 열 |
 | 통합 sitemap | `build_hub.py`가 `Games/sitemap.xml`에서 **대표 4개 URL**(`/Games/`, `word.html`, `math.html`, `link.html`)만 골라 넣는다 → 총 **41 URL** |
 | robots | `Sitemap: .../Games/sitemap.xml` 한 줄 추가 (4줄) |

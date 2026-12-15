@@ -11,7 +11,7 @@
 
   var REC_LABEL = "오늘 새 게임";
   var FALLBACK = ["reflex", "timing", "jump"];
-  var site = "https://prize7777777.github.io/Games/";
+  var site = "https://eum-studio.github.io/Games/";
 
   function catalog() {
     var list = window.HK_GAMES;

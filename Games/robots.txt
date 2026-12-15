@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prize7777777.github.io/Games/sitemap.xml
+Sitemap: https://eum-studio.github.io/Games/sitemap.xml

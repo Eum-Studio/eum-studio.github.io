@@ -130,7 +130,7 @@
       share: "하루이음 한 칸 멈춤 #" + t.number + " — " + S.score + "점 (" + grade + ")\n" +
         "PERFECT " + S.perfects + "/10\n" +
         "최고 " + HKX.format("timing", res.best) + "\n" +
-        "https://prize7777777.github.io/Games/timing.html",
+        "https://eum-studio.github.io/Games/timing.html",
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

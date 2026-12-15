@@ -200,7 +200,7 @@
   function shareText() {
     var head = "하루이음 낱말 " + (practice ? "(연습)" : "#" + puzzleNumber) + " " +
       (won ? guesses.length + "/" + Tries : "X/" + Tries);
-    return head + "\n" + renderEmoji() + "\n" + "https://prize7777777.github.io/Games/word.html";
+    return head + "\n" + renderEmoji() + "\n" + "https://eum-studio.github.io/Games/word.html";
   }
 
   function showResult() {

@@ -145,7 +145,7 @@
       share: "하루이음 눈치 반응 #" + t.number + " — 평균 " + avg + "ms (" + grade + ")\n" +
         "회차 " + rounds + "\n" +
         "최고 " + HKX.format("reflex", res.best) + "\n" +
-        "https://prize7777777.github.io/Games/reflex.html",
+        "https://eum-studio.github.io/Games/reflex.html",
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

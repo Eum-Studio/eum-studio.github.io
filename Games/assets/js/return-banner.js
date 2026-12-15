@@ -14,7 +14,7 @@
 
   var FLAG_KEY = "hk.fromCbt";          // ?from=cbt 로 들어온 세션 표시
   var DISMISS_KEY = "hk.returnDismissed";
-  var CBT_HOME = "https://prize7777777.github.io/Prize/";
+  var CBT_HOME = "https://eum-studio.github.io/Prize/";
 
   function read(key) {
     try { return window.sessionStorage.getItem(key); } catch (e) { return null; }

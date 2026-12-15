@@ -244,7 +244,7 @@
     if (finished && !won) order = "⬛⬛⬛⬛";
     var head = "하루이음 연결 " + (practice ? "(연습)" : "#" + puzzleNumber) + " — " +
       (won ? solved.length + "/4" : "X/4") + " · 실수 " + mistakes;
-    return head + "\n" + order + "\nhttps://prize7777777.github.io/Games/link.html";
+    return head + "\n" + order + "\nhttps://eum-studio.github.io/Games/link.html";
   }
 
   function showResult() {

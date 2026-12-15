@@ -2,9 +2,9 @@ User-agent: *
 Allow: /
 
 # 하위 사이트 sitemap (각 사이트 빌드가 생성)
-Sitemap: https://prize7777777.github.io/Prize/sitemap.xml
-Sitemap: https://prize7777777.github.io/Blog/sitemap.xml
-Sitemap: https://prize7777777.github.io/Games/sitemap.xml
+Sitemap: https://eum-studio.github.io/Prize/sitemap.xml
+Sitemap: https://eum-studio.github.io/Blog/sitemap.xml
+Sitemap: https://eum-studio.github.io/Games/sitemap.xml
 
 # 호스트 통합 sitemap (위 세 개 + 루트를 합친 것)
-Sitemap: https://prize7777777.github.io/sitemap.xml
+Sitemap: https://eum-studio.github.io/sitemap.xml

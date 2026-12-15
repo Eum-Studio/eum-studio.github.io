@@ -1004,3 +1004,33 @@ img, svg { max-width: 100%; }
   .game-list { grid-template-columns: repeat(3, 1fr); }
   .arcade-hud { gap: 10px; }
 }
+
+/* ==========================================================================
+   2026-12-15 — 보드 아래 인라인 광고 · 태블릿 헤더 정리 · 보드 가림 방지
+   ========================================================================== */
+/* 게임 보드·조작부를 가리지 않는 자리: 보드 바로 아래(와이드 화면은 우측 사이드바 광고를 쓴다) */
+.inline-ad { display: none; }
+.inline-ad-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.inline-ad-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.inline-ad-note { font-size: 11.5px; color: var(--muted); }
+@media (max-width: 899px) {
+  .inline-ad {
+    display: block; margin: 14px 0 0; padding: 14px;
+    border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .inline-ad .disclosure { margin: 10px 0 0; }
+}
+/* 태블릿(720~899px)에서도 헤더 메뉴가 잘리지 않고 줄바꿈·가로 스크롤되게 한다 */
+@media (max-width: 899px) {
+  .site-header .header-row { flex-wrap: wrap; min-height: 58px; }
+  .nav { order: 3; width: 100%; margin: 0 0 8px; position: relative; }
+  .nav a { padding: 7px 10px; font-size: 13.5px; }
+  .nav::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 26px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .96));
+    pointer-events: none;
+  }
+}
+/* 고정 헤더가 보드를 가리지 않도록 스크롤 여백을 준다 */
+.board { scroll-margin-top: 104px; }

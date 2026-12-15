@@ -55,11 +55,11 @@
     var w = view.w;
     var h = view.h;
     S.laneW = w / LANES;
-    S.player.w = HKX.clamp(S.laneW * 0.44, 20, 48);
+    S.player.w = HKX.clamp(S.laneW * 0.36, 18, 40);
     S.player.h = S.player.w * 1.06;
     S.player.y = h * 0.79;
     if (!S.laneX) S.laneX = S.laneW * (S.lane + 0.5);
-    for (var i = 0; i < S.obstacles.length; i++) S.obstacles[i].w = S.laneW * 0.64;
+    for (var i = 0; i < S.obstacles.length; i++) S.obstacles[i].w = S.laneW * 0.56;
   }
 
   function makeStars() {
@@ -129,7 +129,7 @@
     var count = two ? 2 : 1;
     var blocked = order.slice(0, count);
     var oh = HKX.clamp(h * (0.075 + Math.random() * 0.05), 14, 40);
-    var ow = S.laneW * 0.64;
+    var ow = S.laneW * 0.56;
     for (var b = 0; b < blocked.length; b++) {
       S.obstacles.push({
         lane: blocked[b],
@@ -197,7 +197,7 @@
         S.passed += 1;
         continue;
       }
-      if (pb.x < o.x + o.w - 3 && pb.x + pb.w > o.x + 3 && pb.y < o.y + o.h && pb.y + pb.h > o.y) {
+      if (pb.x < o.x + o.w - 4 && pb.x + pb.w > o.x + 4 && pb.y < o.y + o.h && pb.y + pb.h > o.y) {
         S.hitAt = HKX.now();
         endRun(true);
         return;

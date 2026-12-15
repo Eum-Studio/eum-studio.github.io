@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-game="timing">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,15 +71,11 @@
   <div class="wrap game-shell">
     <div class="game-main">
       <div class="game-head">
-        <div class="game-head-top">
-          <span class="game-kicker"><span class="dot"></span>동적 게임 · 타이밍 <span data-puzzle-number>#—</span></span>
-          <div class="mode-switch">
-            <span class="is-on" data-mode-label>오늘의 게임</span>
-            <a href="index.html#allGames">게임 목록</a>
-          </div>
-        </div>
         <h1 class="game-title">가운데에서 멈추세요</h1>
-        <p class="game-sub">막대가 좌우로 오갑니다. 가운데 목표 구간에서 멈추면 점수가 쌓입니다. 열 번의 합산이 오늘의 기록입니다.</p>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 게임</span>
+          <a href="index.html#allGames">게임 목록</a>
+        </div>
       </div>
 
       <div class="board arcade-board" id="timingStage" data-phase="idle" data-round="0" tabindex="0" role="application" aria-label="한 칸 멈춤 게임 영역">
@@ -93,7 +89,6 @@
           <div class="arcade-overlay" id="timingOverlay">
             <p class="arcade-overline">한 칸 멈춤</p>
             <h2 class="arcade-headline">가운데에서 멈추기</h2>
-            <p class="arcade-text">회차마다 막대가 빨라지고 목표 구간이 좁아집니다. 가운데에 정확히 맞추면 PERFECT 보너스가 붙습니다.</p>
             <button class="btn btn-primary" type="button" id="timingStart">시작하기</button>
             <p class="arcade-keys">화면 탭 · Space · Enter</p>
           </div>
@@ -117,48 +112,14 @@
         <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="howto" aria-labelledby="howtoTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="howtoTitle">이렇게 즐깁니다</h2>
-        </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <h3>1. 막대를 보세요</h3>
-            <p>막대는 좌우 벽에 부딪히면 방향을 바꿉니다. 속도는 회차마다 조금씩 빨라집니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>2. 가운데에서 탭</h3>
-            <p>목표 구간은 가운데의 밝은 띠입니다. 그 안에서 멈추면 기본 점수에 구간 보너스가 더해집니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>3. PERFECT는 +50</h3>
-            <p>구간 안에서도 정중앙에 가까우면 PERFECT로 처리되어 보너스 50점이 붙습니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>4. 열 번의 합산</h3>
-            <p>최대 1,500점입니다. 1,200점 이상이면 S등급, 최고 점수는 이 브라우저에 저장됩니다.</p>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <aside class="game-side" aria-label="오늘의 기록">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">오늘의 기록</h2>
-          <span class="chip">연속 <b data-streak-count>0</b>일</span>
-        </div>
-        <p class="streak-meta">한 판만 마쳐도 오늘 기록으로 남습니다. 최고 기록 <b data-arcade-best="timing">—</b> · 연속 최고 <b data-streak-best>0</b>일.</p>
-        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
-        <div class="panel-actions">
-          <a class="btn btn-ghost btn-sm" href="jump.html">다음 게임 · 한 칸 점프</a>
-        </div>
-      </div>
+    <aside class="game-side" aria-label="다른 게임">
       <div class="panel">
         <h2 class="panel-title">다른 게임</h2>
         <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="jump.html">다음 게임 · 한 칸 점프</a>
           <a class="btn btn-ghost btn-sm" href="reflex.html">눈치 반응</a>
-          <a class="btn btn-ghost btn-sm" href="jump.html">한 칸 점프</a>
           <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>
         </div>
       </div>

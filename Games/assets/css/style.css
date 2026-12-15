@@ -49,6 +49,7 @@
   --shadow: 0 18px 42px -26px rgba(31, 26, 92, .40);
   --shadow-lg: 0 28px 70px -34px rgba(31, 26, 92, .55);
   --max: 1080px;
+  --max-wide: 1260px;
   --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
           "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -202,10 +203,9 @@ img, svg { max-width: 100%; }
   box-shadow: var(--shadow-sm);
 }
 .chip b { color: var(--brand-ink); font-weight: 800; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------------------------------------------------------------- 히어로 */
-.hero { padding: 40px 0 8px; background: var(--grad-page); }
+.hero { padding: 26px 0 6px; background: var(--grad-page); }
 .hero-inner { position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -228,7 +228,6 @@ img, svg { max-width: 100%; }
   -webkit-text-fill-color: transparent; color: transparent;
 }
 .hero-lede { font-size: 16px; color: var(--ink-2); max-width: 34em; margin-bottom: 20px; }
-.hero-chips { margin-bottom: 26px; }
 
 /* 3칸 모티프 */
 .cell-motif {
@@ -317,34 +316,6 @@ img, svg { max-width: 100%; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .panel-title { font-size: 16px; margin: 0; }
 
-.streak-big { display: flex; align-items: baseline; gap: 8px; }
-.streak-num {
-  font-size: 44px; font-weight: 850; letter-spacing: -0.04em; line-height: 1;
-  background: var(--grad-brand);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-.streak-unit { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.streak-meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
-
-.week { display: flex; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
-.week-item { flex: 1; text-align: center; }
-.week-dot {
-  display: flex; align-items: center; justify-content: center;
-  height: 34px; border-radius: 10px; margin-bottom: 5px;
-  background: var(--surface-2); color: transparent;
-  font-size: 13px; font-weight: 800;
-  border: 1px solid transparent;
-}
-.week-item.is-done .week-dot { background: var(--grad-brand); color: #fff; }
-.week-item.is-today .week-dot { border-color: var(--brand); }
-.week-label { font-size: 11px; color: var(--muted); }
-
-/* -------------------------------------------------------------- 대시보드 */
-.split { display: grid; gap: 14px; margin-top: 16px; }
-.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.panel-actions .btn { flex: 1; }
-
 /* ---------------------------------------------------------------- 광고 */
 .ad-slot {
   position: relative; display: grid; place-items: center;
@@ -410,29 +381,23 @@ img, svg { max-width: 100%; }
   margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted);
 }
 
-/* ------------------------------------------------------------ 안내 카드 */
-.info-grid { display: grid; gap: 12px; }
-.info-card {
-  padding: 18px; border-radius: var(--radius-sm);
-  background: #fff; border: 1px solid var(--line);
-}
-.info-card h3 { font-size: 15px; margin-bottom: 6px; }
-.info-card p { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+/* ------------------------------------------------------------ 안내 링크 */
 
 .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 /* ---------------------------------------------------------------- 게임 */
-.game-page { padding: 18px 0 40px; }
-.game-shell { display: flex; flex-direction: column; gap: 14px; }
+.game-page { padding: 10px 0 30px; }
+.game-page .wrap { max-width: var(--max-wide); padding: 0 12px; }
+.game-shell { display: flex; flex-direction: column; gap: 12px; }
 
-.game-head { display: flex; flex-direction: column; gap: 10px; }
+.game-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .game-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .game-kicker {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 12.5px; font-weight: 750; color: var(--brand-ink);
 }
 .game-kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--grad-brand); }
-.game-title { font-size: clamp(23px, 5.6vw, 32px); margin: 0; letter-spacing: -0.03em; }
+.game-title { font-size: clamp(18px, 4.6vw, 26px); margin: 0; letter-spacing: -0.03em; }
 .game-sub { font-size: 14px; color: var(--ink-2); margin: 0; }
 
 .mode-switch {
@@ -448,17 +413,17 @@ img, svg { max-width: 100%; }
 
 .board {
   position: relative;
-  padding: 18px; border-radius: var(--radius);
+  padding: 10px; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }
 
-.board-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .board-hint { font-size: 12.5px; font-weight: 700; color: var(--brand-ink); background: var(--surface-2); padding: 5px 11px; border-radius: 999px; }
 .board-tries { font-size: 12.5px; color: var(--muted); }
 
 /* 낱말 */
-.word-grid { display: flex; flex-direction: column; gap: 6px; margin: 0 auto; width: 100%; max-width: 300px; }
+.word-grid { display: flex; flex-direction: column; gap: 6px; margin: 0 auto; width: 100%; max-width: 360px; }
 .wrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .cell {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -614,18 +579,6 @@ img, svg { max-width: 100%; }
 }
 .practice-note .btn { background: #fff; border-color: #eed9a8; color: #7a5209; }
 
-/* 게임 방법 */
-.howto { margin-top: 8px; }
-.howto-grid { display: grid; gap: 10px; }
-.howto-card {
-  padding: 16px; border-radius: var(--radius-sm);
-  background: #fff; border: 1px solid var(--line);
-}
-.howto-card h3 { font-size: 14.5px; margin: 0 0 6px; }
-.howto-card p, .howto-card li { font-size: 13.5px; color: var(--ink-2); }
-.howto-card ul { margin: 0; padding-left: 18px; }
-.howto-card ul li { margin-bottom: 4px; }
-
 /* ---------------------------------------------------------------- 모달 */
 .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
 .modal[hidden] { display: none; }
@@ -726,30 +679,27 @@ img, svg { max-width: 100%; }
   body { font-size: 16.5px; }
   .hero { padding: 56px 0 12px; }
   .game-grid { grid-template-columns: repeat(3, 1fr); }
-  .info-grid { grid-template-columns: repeat(3, 1fr); }
-  .howto-grid { grid-template-columns: repeat(2, 1fr); }
-  .word-grid { max-width: 360px; }
+  .word-grid { max-width: 420px; }
   .cell { min-height: 92px; }
-  .split { grid-template-columns: 1.05fr .95fr; }
-  .split .panel-actions .btn { flex: 0 0 auto; }
   .footer-row { flex-direction: row; align-items: flex-start; justify-content: space-between; }
   .footer-main { max-width: 60%; }
 }
 
 @media (min-width: 900px) {
   .wrap { padding: 0 28px; }
-  .game-page { padding: 30px 0 56px; }
-  .game-shell { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+  .game-page { padding: 18px 0 46px; }
+  .game-page .wrap { padding: 0 24px; }
+  .game-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
   .game-main { min-width: 0; }
   .game-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 84px; }
-  .board { padding: 24px; }
-  .word-grid { max-width: 380px; }
+  .board { padding: 20px; }
+  .word-grid { max-width: 460px; }
   .tile.is-long { font-size: 15px; }
   .cell { min-height: 86px; }
   .cell .syl { font-size: 28px; }
   .j { min-width: 17px; height: 19px; font-size: 11.5px; }
   .mtile { min-height: 84px; font-size: 30px; }
-  body[data-game="word"] .board { max-width: 520px; margin: 0 auto; }
+  body[data-game="word"] .board { max-width: 640px; margin: 0 auto; }
   .tile { min-height: 74px; font-size: 15.5px; }
   .link-tiles { gap: 9px; }
   .hero-title { max-width: 20em; }
@@ -844,18 +794,17 @@ img, svg { max-width: 100%; }
 .g-timing .game-icon { color: #5b3bd6; border-color: rgba(124, 92, 247, .26); }
 .g-jump .game-icon { color: #b45309; border-color: rgba(255, 138, 91, .3); }
 
-.arcade-board { padding: 16px; }
+.arcade-board { padding: 10px; }
 
 .arcade-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   border-radius: 16px;
   overflow: hidden;
   background: #14162f;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
 }
-.arcade-stage--wide { aspect-ratio: 4 / 3; }
 .arcade-canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
 
 .arcade-overlay {
@@ -996,8 +945,8 @@ img, svg { max-width: 100%; }
 
 @media (min-width: 620px) {
   .game-list { grid-template-columns: repeat(2, 1fr); }
-  .arcade-stage--wide { aspect-ratio: 16 / 10; }
-  .arcade-board { padding: 20px; }
+  .arcade-stage { aspect-ratio: 16 / 10; }
+  .arcade-board { padding: 16px; }
 }
 
 @media (min-width: 900px) {
@@ -1067,3 +1016,118 @@ img, svg { max-width: 100%; }
   color: var(--ink);
 }
 .game-group-note { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+/* ==========================================================================
+   2026-12-16 — 게임 화면 확대 · 부가 UI 정리 (사용자 지시)
+   --------------------------------------------------------------------------
+   * "미니게임 화면이 전체적으로 작다. 게임 화면 크기를 조금 키우고, 광고 제외한
+     나머지는 부가 기능 중 굳이 필요없는 기능은 제거하는 방향으로 수정하시오."
+   * 폰: 무대를 정사각형(1:1)으로 키우고 머리글·게임 위 설명을 걷어 무대가 첫
+     화면의 주인공이 되게 했습니다(무대 316×237 → 346×346).
+   * 태블릿·PC: 본문 폭을 1260px까지 쓰고 16:10 무대가 본문을 거의 다 채웁니다
+     (PC 무대 640×400 → 856×535). 사이드바는 광고·다른 게임 링크만 남겨 300px.
+   * 규칙 설명 카드(.howto)·팁 문단·연속/주간 통계 패널·게임 위 긴 설명은
+     HTML에서 제거했습니다. 여기서는 남은 요소(무대·HUD·입력)를 키웁니다.
+   ========================================================================== */
+
+/* 폰·태블릿: 머리글을 한 줄로 (게임 화면의 내비게이션은 '게임 목록' 링크가 맡습니다) */
+@media (max-width: 899px) {
+  body[data-game] .site-header .header-row { flex-wrap: nowrap; min-height: 50px; }
+  body[data-game] .nav { display: none; }
+  body[data-game] .brand-mark { width: 30px; height: 30px; }
+  body[data-game] .brand-name { font-size: 16px; }
+  body[data-game] .brand-sub { display: none; }
+  .game-page .game-shell { gap: 10px; }
+}
+
+/* 게임 머리: 제목 한 줄 + 모드 링크 */
+@media (max-width: 619px) {
+  .game-page .game-title { flex: 1 1 auto; min-width: 0; }
+  .game-page .mode-switch .is-on { display: none; }
+  .game-page .mode-switch a { padding: 7px 12px; font-size: 12.5px; }
+}
+
+/* 동적 게임: 무대·HUD·시작 화면을 크게 */
+.arcade-stage { border-radius: 14px; }
+.arcade-hud { gap: 8px; margin-top: 10px; }
+.hud-item { padding: 10px 13px; }
+.hud-label { font-size: 11.5px; }
+.hud-item b { font-size: 17px; }
+.arcade-toolbar { justify-content: flex-end; margin-top: 8px; }
+.arcade-toolbar .btn { padding: 10px 18px; font-size: 14px; }
+.arcade-overlay { gap: 12px; padding: 24px 20px; }
+.arcade-headline { font-size: clamp(20px, 5.4vw, 30px); }
+.arcade-overlay .btn-primary { padding: 14px 28px; font-size: 16px; }
+.arcade-keys { font-size: 12px; }
+.board-hint { font-size: 13px; padding: 6px 12px; }
+.board-tries { font-size: 13px; }
+.board-tries b { font-size: 14px; color: var(--ink); }
+
+/* 퍼즐: 칸·입력·타일을 크게 */
+.word-grid { max-width: 100%; }
+.cell { min-height: 74px; }
+.cell .syl { font-size: 25px; }
+.guess-form { gap: 10px; margin-top: 16px; }
+.guess-form input { padding: 15px 16px; font-size: 19px; }
+.guess-form .btn { padding: 14px 22px; font-size: 16px; }
+.mtile { min-height: 80px; font-size: 29px; }
+.math-nums { gap: 10px; }
+.mop { padding: 15px 0; font-size: 23px; }
+.link-tiles { gap: 8px; }
+.tile { min-height: 70px; font-size: 15px; }
+.tile.is-long { font-size: 13.5px; }
+.link-bar { margin-top: 16px; }
+
+@media (min-width: 620px) {
+  .hero { padding: 40px 0 10px; }
+  .word-grid { max-width: 420px; }
+  .cell { min-height: 96px; }
+  .cell .syl { font-size: 28px; }
+  .mtile { min-height: 90px; font-size: 31px; }
+  .tile { min-height: 80px; font-size: 16px; }
+  .hud-item b { font-size: 18px; }
+}
+
+@media (min-width: 900px) {
+  .cell { min-height: 100px; }
+  .cell .syl { font-size: 31px; }
+  .mtile { min-height: 104px; font-size: 34px; }
+  .tile { min-height: 88px; font-size: 17px; }
+  .mop { font-size: 25px; }
+  .hud-item b { font-size: 20px; }
+  .hud-label { font-size: 12px; }
+}
+
+/* 홈: 오늘의 세 칸 카드를 크게 */
+.game-grid { gap: 16px; }
+.game-card { padding: 22px; }
+.card-top { margin-bottom: 14px; }
+.card-title { font-size: 21px; }
+.card-desc { font-size: 14.5px; }
+.game-icon { width: 46px; height: 46px; border-radius: 14px; }
+.game-num { white-space: nowrap; }
+.status-pill { white-space: nowrap; }
+.card-foot { flex-wrap: wrap; gap: 8px; }
+
+/* 태블릿 3열(620~899px)은 카드가 좁아지므로 카드 머리를 한 줄에 맞춥니다 */
+@media (min-width: 620px) and (max-width: 899px) {
+  .game-card { padding: 16px; }
+  .card-top { gap: 6px; margin-bottom: 10px; }
+  .game-num { font-size: 10.5px; letter-spacing: .02em; }
+  .rec-badge { padding: 2px 8px; font-size: 10px; }
+  .game-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .game-icon svg { width: 19px; height: 19px; }
+  .card-title { font-size: 19px; }
+  .card-desc { font-size: 13.5px; }
+  .status-pill { padding: 3px 7px; font-size: 11px; }
+  .card-foot { gap: 6px; }
+  .card-foot .btn-sm { padding: 8px 12px; font-size: 13px; }
+}
+
+@media (min-width: 900px) {
+  .game-card { min-height: 214px; padding: 24px; }
+  .card-title { font-size: 22px; }
+}
+.game-tile { padding: 16px; }
+.tile-name { font-size: 15.5px; }
+.tile-desc { font-size: 13px; }

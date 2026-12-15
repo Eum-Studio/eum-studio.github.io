@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-game="catch">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,15 +71,11 @@
   <div class="wrap game-shell">
     <div class="game-main">
       <div class="game-head">
-        <div class="game-head-top">
-          <span class="game-kicker"><span class="dot"></span>동적 게임 · 받기 <span data-puzzle-number>#—</span></span>
-          <div class="mode-switch">
-            <span class="is-on" data-mode-label>오늘의 게임</span>
-            <a href="index.html#allGames">게임 목록</a>
-          </div>
-        </div>
         <h1 class="game-title">받침대로 공을 받아내세요</h1>
-        <p class="game-sub">좌우로 받침대를 움직여 떨어지는 공을 튕겨 올립니다. 받침대의 어느 쪽에 맞았는지에 따라 공이 나가는 각도가 달라집니다.</p>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 게임</span>
+          <a href="index.html#allGames">게임 목록</a>
+        </div>
       </div>
 
       <div class="board arcade-board" id="catchStage" data-phase="idle" data-round="0" tabindex="0" role="application" aria-label="받침대로 공을 받아내세요 게임 영역">
@@ -93,7 +89,6 @@
           <div class="arcade-overlay" id="catchOverlay">
             <p class="arcade-overline">한 줄 받기</p>
             <h2 class="arcade-headline">공을 놓치지 마세요</h2>
-            <p class="arcade-text">드래그로 받침대를 움직입니다. 받아낼수록 공이 조금씩 빨라지고, 끝에 맞히면 공이 옆으로 기웁니다.</p>
             <button class="btn btn-primary" type="button" id="catchStart">시작하기</button>
             <p class="arcade-keys">화면 드래그 · ←/→</p>
           </div>
@@ -106,7 +101,6 @@
         </div>
 
         <div class="arcade-toolbar">
-          <p class="arcade-tip">한 판은 30초에서 1분 남짓입니다. 공을 놓치면 결과 카드가 뜹니다.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="catchStop" disabled>그만하기</button>
         </div>
       </div>
@@ -122,46 +116,13 @@
         <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="howto" aria-labelledby="howtoTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="howtoTitle">이렇게 즐깁니다</h2>
-        </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <h3>1. 받침대 움직이기</h3>
-            <p>시작 버튼을 누른 뒤 화면을 좌우로 드래그하거나 ←/→ 키로 받침대를 움직입니다. 받침대는 손가락을 그대로 따라옵니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>2. 각도 만들기</h3>
-            <p>받침대 가운데에 맞히면 공이 거의 수직으로 올라가고, 끝에 맞히면 옆으로 기웁니다. 다음 공을 받기 좋은 자리로 보내세요.</p>
-          </div>
-          <div class="howto-card">
-            <h3>3. 빨라지는 공</h3>
-            <p>받아낼 때마다 공이 3%씩 빨라집니다. 천장에 공을 보내면 연속 기록이 끊기니 벽은 아껴 쓰는 편이 좋습니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>4. 기록 저장</h3>
-            <p>받아낸 공의 개수가 오늘의 기록입니다. 6개면 C, 11개면 B, 17개면 A, 24개면 S입니다. 최고 기록은 이 브라우저에만 남습니다.</p>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <aside class="game-side" aria-label="오늘의 기록">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">오늘의 기록</h2>
-          <span class="chip">연속 <b data-streak-count>0</b>일</span>
-        </div>
-        <p class="streak-meta">한 판만 마쳐도 오늘 기록으로 남습니다. 최고 기록 <b data-arcade-best="catch">—</b> · 연속 최고 <b data-streak-best>0</b>일.</p>
-        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
-        <div class="panel-actions">
-          <a class="btn btn-ghost btn-sm" href="dodge.html">다음 게임 · 세 길 피하기</a>
-        </div>
-      </div>
+    <aside class="game-side" aria-label="다른 게임">
       <div class="panel">
         <h2 class="panel-title">다른 게임</h2>
         <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="dodge.html">다음 게임 · 세 길 피하기</a>
           <a class="btn btn-ghost btn-sm" href="orbit.html">한 바퀴 도약</a>
           <a class="btn btn-ghost btn-sm" href="reflex.html">눈치 반응</a>
           <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>

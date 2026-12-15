@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-game="link">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,15 +71,11 @@
   <div class="wrap game-shell">
     <div class="game-main">
       <div class="game-head">
-        <div class="game-head-top">
-          <span class="game-kicker"><span class="dot"></span>연결 퍼즐 <span data-puzzle-number>#—</span></span>
-          <div class="mode-switch">
-            <span class="is-on" data-mode-label>오늘의 퍼즐</span>
-            <a href="link.html?mode=practice">자유 연습</a>
-          </div>
-        </div>
         <h1 class="game-title">네 그룹을 찾아 연결하세요</h1>
-        <p class="game-sub">16개 항목 가운데 같은 분류 네 개를 고르면 그룹이 완성됩니다. 실수는 네 번까지.</p>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 퍼즐</span>
+          <a href="link.html?mode=practice">자유 연습</a>
+        </div>
       </div>
 
       <div class="board" aria-label="연결 퍼즐 보드">
@@ -115,49 +111,16 @@
         <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="howto" aria-labelledby="howtoTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="howtoTitle">이렇게 풉니다</h2>
-        </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <h3>1. 네 개를 골라 확인</h3>
-            <p>항목 네 개를 누른 뒤 <b>확인</b>을 누릅니다. 네 개가 같은 분류면 그룹이 위에 쌓이고, 아니면 기회가 하나 줄어듭니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>2. 함정을 조심하세요</h3>
-            <p>현악기·관악기·타악기처럼 서로 헷갈리는 분류가 같은 판에 나옵니다. 각 항목은 정확히 한 그룹에만 속합니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>3. 남은 항목은 줄어듭니다</h3>
-            <p>그룹을 찾으면 그 네 항목은 판에서 빠집니다. 마지막 네 개는 자동으로 남은 그룹이 됩니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>4. 실수 네 번</h3>
-            <p>네 번 틀리면 그날 판은 끝나고 정답이 공개됩니다. 그래도 결과는 기록에 남고, 내일 새 판이 열립니다.</p>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <aside class="game-side" aria-label="오늘의 기록">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">오늘의 기록</h2>
-          <span class="chip">연속 <b data-streak-count>0</b>일</span>
-        </div>
-        <p class="streak-meta">네 그룹을 모두 찾으면 오늘 기록으로 남습니다. 최고 기록 <b data-streak-best>0</b>일.</p>
-        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
-        <div class="panel-actions">
-          <button class="btn btn-ghost btn-sm" type="button" id="reopenResult">결과 카드 다시 보기</button>
-        </div>
-      </div>
+    <aside class="game-side" aria-label="다른 게임">
       <div class="panel">
         <h2 class="panel-title">다른 칸</h2>
         <div class="link-row">
           <a class="btn btn-ghost btn-sm" href="word.html">낱말 추론</a>
           <a class="btn btn-ghost btn-sm" href="math.html">숫자 24</a>
           <a class="btn btn-ghost btn-sm" href="link.html?mode=practice">자유 연습</a>
+          <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>
         </div>
       </div>
       <div class="ad-block side-ad-block">

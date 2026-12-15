@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-game="jump">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,15 +71,11 @@
   <div class="wrap game-shell">
     <div class="game-main">
       <div class="game-head">
-        <div class="game-head-top">
-          <span class="game-kicker"><span class="dot"></span>동적 게임 · 점프 <span data-puzzle-number>#—</span></span>
-          <div class="mode-switch">
-            <span class="is-on" data-mode-label>오늘의 게임</span>
-            <a href="index.html#allGames">게임 목록</a>
-          </div>
-        </div>
         <h1 class="game-title">넘고 또 넘고</h1>
-        <p class="game-sub">장애물이 다가옵니다. 화면을 눌러 뛰어넘으세요. 한 번 부딪히면 한 판이 끝나고, 버틴 거리가 기록이 됩니다.</p>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 게임</span>
+          <a href="index.html#allGames">게임 목록</a>
+        </div>
       </div>
 
       <div class="board arcade-board" id="jumpStage" data-phase="idle" data-score="0" tabindex="0" role="application" aria-label="한 칸 점프 게임 영역">
@@ -93,7 +89,6 @@
           <div class="arcade-overlay" id="jumpOverlay">
             <p class="arcade-overline">한 칸 점프</p>
             <h2 class="arcade-headline">장애물을 넘어라</h2>
-            <p class="arcade-text">누르면 점프합니다. 시간이 갈수록 빨라지니 리듬을 만들며 넘어가세요.</p>
             <button class="btn btn-primary" type="button" id="jumpStart">시작하기</button>
             <p class="arcade-keys">화면 탭 · Space · Enter</p>
           </div>
@@ -106,7 +101,6 @@
         </div>
 
         <div class="arcade-toolbar">
-          <p class="arcade-tip">부딪히면 바로 결과가 열립니다. 그만하고 싶을 때는 아래 버튼을 누르세요.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="jumpStop" disabled>그만하기</button>
         </div>
       </div>
@@ -122,46 +116,13 @@
         <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="howto" aria-labelledby="howtoTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="howtoTitle">이렇게 즐깁니다</h2>
-        </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <h3>1. 한 번 누르면 점프</h3>
-            <p>누른 순간 위로 뜹니다. 공중에서는 다시 눌러도 반응하지 않습니다. 착지한 뒤에 다음 점프가 됩니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>2. 장애물은 세 가지 높이</h3>
-            <p>낮은 것은 여유 있게, 높은 것은 조금 일찍 뛰어야 넘습니다. 높이를 보고 타이밍을 정하세요.</p>
-          </div>
-          <div class="howto-card">
-            <h3>3. 갈수록 빨라집니다</h3>
-            <p>거리가 늘수록 속도가 오르고 장애물 간격이 좁아집니다. 무리하지 말고 리듬을 만드세요.</p>
-          </div>
-          <div class="howto-card">
-            <h3>4. 그만하기도 기록</h3>
-            <p>부딪히지 않아도 그만하기를 누르면 그때까지의 거리로 결과가 열리고 오늘 기록으로 남습니다.</p>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <aside class="game-side" aria-label="오늘의 기록">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">오늘의 기록</h2>
-          <span class="chip">연속 <b data-streak-count>0</b>일</span>
-        </div>
-        <p class="streak-meta">한 판만 마쳐도 오늘 기록으로 남습니다. 최고 기록 <b data-arcade-best="jump">—</b> · 연속 최고 <b data-streak-best>0</b>일.</p>
-        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
-        <div class="panel-actions">
-          <a class="btn btn-ghost btn-sm" href="index.html#allGames">오늘의 세 칸으로</a>
-        </div>
-      </div>
+    <aside class="game-side" aria-label="다른 게임">
       <div class="panel">
         <h2 class="panel-title">다른 게임</h2>
         <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="catch.html">한 줄 받기</a>
           <a class="btn btn-ghost btn-sm" href="reflex.html">눈치 반응</a>
           <a class="btn btn-ghost btn-sm" href="timing.html">한 칸 멈춤</a>
           <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>

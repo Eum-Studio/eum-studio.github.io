@@ -30,7 +30,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CE0N0MQ63E');
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-game="dodge">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,15 +71,11 @@
   <div class="wrap game-shell">
     <div class="game-main">
       <div class="game-head">
-        <div class="game-head-top">
-          <span class="game-kicker"><span class="dot"></span>동적 게임 · 회피 <span data-puzzle-number>#—</span></span>
-          <div class="mode-switch">
-            <span class="is-on" data-mode-label>오늘의 게임</span>
-            <a href="index.html#allGames">게임 목록</a>
-          </div>
-        </div>
         <h1 class="game-title">세 갈래 길에서 벽을 피하세요</h1>
-        <p class="game-sub">세 갈래 길로 벽이 내려옵니다. 좌우를 눌러 빈 길로 자리를 옮기고, 갈수록 빨라지는 흐름을 버티세요.</p>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 게임</span>
+          <a href="index.html#allGames">게임 목록</a>
+        </div>
       </div>
 
       <div class="board arcade-board" id="dodgeStage" data-phase="idle" data-round="0" tabindex="0" role="application" aria-label="세 갈래 길에서 벽을 피하세요 게임 영역">
@@ -93,7 +89,6 @@
           <div class="arcade-overlay" id="dodgeOverlay">
             <p class="arcade-overline">세 길 피하기</p>
             <h2 class="arcade-headline">빈 길로 몸을 옮기세요</h2>
-            <p class="arcade-text">좌우를 누르면 그 길로 이동합니다. 드래그해도 됩니다. 벽에 부딪히면 한 판이 끝납니다.</p>
             <button class="btn btn-primary" type="button" id="dodgeStart">시작하기</button>
             <p class="arcade-keys">좌우 탭 · 드래그 · ←/→</p>
           </div>
@@ -106,7 +101,6 @@
         </div>
 
         <div class="arcade-toolbar">
-          <p class="arcade-tip">빛구슬은 +3m입니다. 두 길이 동시에 막히면 남은 한 길로 미리 옮기세요.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="dodgeStop" disabled>그만하기</button>
         </div>
       </div>
@@ -122,46 +116,13 @@
         <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="howto" aria-labelledby="howtoTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="howtoTitle">이렇게 즐깁니다</h2>
-        </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <h3>1. 자리 옮기기</h3>
-            <p>화면 왼쪽을 누르면 왼쪽 길, 오른쪽을 누르면 오른쪽 길로 옮겨 갑니다. 드래그하면 지나가는 길로 따라옵니다. ←/→ 키도 됩니다.</p>
-          </div>
-          <div class="howto-card">
-            <h3>2. 빈 길 찾기</h3>
-            <p>벽은 한 번에 한두 길만 막습니다. 남은 길을 미리 확인하고, 두 길이 막히면 서둘러 비어 있는 길로 옮기세요.</p>
-          </div>
-          <div class="howto-card">
-            <h3>3. 빛구슬</h3>
-            <p>길 위의 빛구슬을 먹으면 거리가 3m 늘어납니다. 벽을 피해 지나가는 길에 있으면 함께 챙기세요.</p>
-          </div>
-          <div class="howto-card">
-            <h3>4. 기록 저장</h3>
-            <p>버틴 거리가 오늘의 기록입니다. 110m면 C, 200m면 B, 300m면 A, 420m면 S입니다. 최고 기록은 이 브라우저에만 남습니다.</p>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <aside class="game-side" aria-label="오늘의 기록">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">오늘의 기록</h2>
-          <span class="chip">연속 <b data-streak-count>0</b>일</span>
-        </div>
-        <p class="streak-meta">한 판만 마쳐도 오늘 기록으로 남습니다. 최고 기록 <b data-arcade-best="dodge">—</b> · 연속 최고 <b data-streak-best>0</b>일.</p>
-        <ul class="week" data-week aria-label="최근 7일 기록"></ul>
-        <div class="panel-actions">
-          <a class="btn btn-ghost btn-sm" href="orbit.html">다음 게임 · 한 바퀴 도약</a>
-        </div>
-      </div>
+    <aside class="game-side" aria-label="다른 게임">
       <div class="panel">
         <h2 class="panel-title">다른 게임</h2>
         <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="orbit.html">다음 게임 · 한 바퀴 도약</a>
           <a class="btn btn-ghost btn-sm" href="catch.html">한 줄 받기</a>
           <a class="btn btn-ghost btn-sm" href="jump.html">한 칸 점프</a>
           <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>

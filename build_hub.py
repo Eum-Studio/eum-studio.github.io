@@ -23,7 +23,8 @@ SOURCES = [
     ("Prize", os.path.join(ROOT, "..", "cert-cbt", "sitemap.xml"), None),
     ("Blog", os.path.join(ROOT, "..", "info-blog", "sitemap.xml"), None),
     ("Games", os.path.join(ROOT, "Games", "sitemap.xml"),
-     ["/", "/catch.html", "/dodge.html", "/orbit.html",
+     ["/", "/stack.html", "/memory.html", "/balance.html",
+      "/catch.html", "/dodge.html", "/orbit.html",
       "/reflex.html", "/timing.html", "/jump.html",
       "/word.html", "/math.html", "/link.html"]),
 ]

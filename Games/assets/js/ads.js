@@ -141,8 +141,8 @@ window.HK_AD_CONFIG = {
     },
     side: {
       eyebrow: "다른 게임도 가볍게",
-      title: "눈치 반응·타이밍·점프가 열려 있어요",
-      text: "세 칸 중 하나만 즐겨도 그날 기록이 남습니다.",
+      title: "지금 열린 게임 아홉 가지",
+      text: "오늘의 세 칸 중 하나만 즐겨도 그날 기록이 남습니다.",
       label: "전체 게임 보기",
       href: "index.html#allGames"
     },

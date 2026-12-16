@@ -11,6 +11,29 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-17 세 번째 3종) ---- */
+  {
+    id: "stack", title: "한 칸 쌓기", file: "stack.html",
+    kind: "arcade", mechanism: "쌓기", unit: "층", mode: "max",
+    added: "2026-12-17", accent: "g-stack",
+    tagline: "블록을 정확히 쌓아 올리기",
+    desc: "좌우로 움직이는 블록을 탭으로 멈춰 아래 블록 위에 쌓습니다. 어긋난 만큼 잘려 나가고, 쌓은 층수가 기록입니다."
+  },
+  {
+    id: "memory", title: "아홉 칸 기억", file: "memory.html",
+    kind: "arcade", mechanism: "기억", unit: "단계", mode: "max",
+    added: "2026-12-17", accent: "g-memory",
+    tagline: "켜진 순서를 그대로 따라",
+    desc: "3×3 격자의 칸이 켜지는 순서를 기억해 같은 순서로 누릅니다. 단계마다 한 칸씩 길어지고, 통과한 단계가 기록입니다."
+  },
+  {
+    id: "balance", title: "한 줄 균형", file: "balance.html",
+    kind: "arcade", mechanism: "균형", unit: "초", mode: "max",
+    added: "2026-12-17", accent: "g-balance",
+    tagline: "막대 위 공을 가운데로",
+    desc: "가운데가 받쳐진 막대를 좌우로 기울여 공을 붙잡아 둡니다. 바람이 불어도 버틴 시간이 기록입니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-16 두 번째 3종) ---- */
   {
     id: "catch", title: "한 줄 받기", file: "catch.html",

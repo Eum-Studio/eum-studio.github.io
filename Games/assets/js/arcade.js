@@ -17,7 +17,10 @@ window.HKX = (function () {
     jump: function (v) { return Math.round(v) + "m"; },
     catch: function (v) { return Math.round(v) + "개"; },
     dodge: function (v) { return Math.round(v) + "m"; },
-    orbit: function (v) { return Math.round(v) + "개"; }
+    orbit: function (v) { return Math.round(v) + "개"; },
+    stack: function (v) { return Math.round(v) + "층"; },
+    memory: function (v) { return Math.round(v) + "단계"; },
+    balance: function (v) { return Math.round(v) + "초"; }
   };
   var reduced = false;
   try {

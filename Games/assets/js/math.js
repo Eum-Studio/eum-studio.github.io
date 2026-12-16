@@ -261,10 +261,10 @@
 
   /* ------------------------------------------------------- 결과/공유 */
   function shareText() {
-    var nums = currentStart.join(" ");
-    var head = "하루이음 숫자 " + (practice ? "(연습)" : "#" + puzzleNumber) + " — " +
+    var record = currentStart.join(" ") + (won ? " → 24" : "") + " · " +
       (won ? "성공 " + history.length + "수" : "미완");
-    return head + "\n" + nums + "\nhttps://eum-studio.github.io/Games/math.html";
+    return HK.shareLine(practice ? "숫자 24(연습)" : "숫자 24 #" + puzzleNumber,
+      record, "🟦🟦🟦🟦");
   }
 
   function showResult() {
@@ -342,7 +342,7 @@
     if (els.shareBtn) {
       els.shareBtn.addEventListener("click", function () {
         HK.copy(shareText()).then(function (ok) {
-          HK.toast(ok ? "결과를 복사했어요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
+          HK.toast(ok ? "복사됨 — 붙여넣어 공유하세요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
         });
       });
     }

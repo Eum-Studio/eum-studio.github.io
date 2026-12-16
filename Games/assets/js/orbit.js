@@ -187,7 +187,6 @@
     var n = S.passed;
     var grade = gradeOf(n);
     var res = HKX.submit("orbit", n, "max");
-    var t = HK.today();
     if (startBtn) startBtn.disabled = false;
     HKX.finish({
       gameId: "orbit",
@@ -195,9 +194,7 @@
       emoji: "🪐 " + grade + " · " + n + "개",
       line: "넘어간 벽 " + n + "개 · " + Math.floor(S.elapsed) + "초 버팀 · 등급 " + grade +
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("orbit", res.best)),
-      share: "하루이음 한 바퀴 도약 #" + t.number + " — " + n + "개 (" + grade + ", " + Math.floor(S.elapsed) + "초)\n" +
-        "최고 " + HKX.format("orbit", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/orbit.html",
+      share: HK.shareLine("한 바퀴 도약", n + "개", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

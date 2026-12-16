@@ -176,7 +176,6 @@
     var n = S.catches;
     var grade = gradeOf(n);
     var res = HKX.submit("catch", n, "max");
-    var t = HK.today();
     if (startBtn) startBtn.disabled = false;
     HKX.finish({
       gameId: "catch",
@@ -184,9 +183,7 @@
       emoji: "🏓 " + grade + " · " + n + "개",
       line: "받아낸 공 " + n + "개 · 최고 연속 " + S.bestCombo + "회 · 등급 " + grade +
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("catch", res.best)),
-      share: "하루이음 한 줄 받기 #" + t.number + " — " + n + "개 (최고 연속 " + S.bestCombo + "회, " + grade + ")\n" +
-        "최고 " + HKX.format("catch", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/catch.html",
+      share: HK.shareLine("한 줄 받기", n + "개", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

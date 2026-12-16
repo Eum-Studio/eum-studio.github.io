@@ -242,9 +242,8 @@
       return found ? EMOJI[g.color] : "⬛";
     }).join("");
     if (finished && !won) order = "⬛⬛⬛⬛";
-    var head = "하루이음 연결 " + (practice ? "(연습)" : "#" + puzzleNumber) + " — " +
-      (won ? solved.length + "/4" : "X/4") + " · 실수 " + mistakes;
-    return head + "\n" + order + "\nhttps://eum-studio.github.io/Games/link.html";
+    return HK.shareLine(practice ? "연결 찾기(연습)" : "연결 찾기 #" + puzzleNumber,
+      (won ? solved.length + "/4" : "X/4") + " · 실수 " + mistakes, order);
   }
 
   function showResult() {
@@ -310,7 +309,7 @@
     if (els.shareBtn) {
       els.shareBtn.addEventListener("click", function () {
         HK.copy(shareText()).then(function (ok) {
-          HK.toast(ok ? "결과를 복사했어요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
+          HK.toast(ok ? "복사됨 — 붙여넣어 공유하세요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
         });
       });
     }

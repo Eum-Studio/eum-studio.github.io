@@ -152,7 +152,7 @@ window.HKX = (function () {
       shareBtn.onclick = function () {
         var text = typeof cfg.share === "function" ? cfg.share() : String(cfg.share || "");
         HK.copy(text).then(function (ok) {
-          HK.toast(ok ? "결과를 복사했어요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
+          HK.toast(ok ? "복사됨 — 붙여넣어 공유하세요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
         });
       };
     }

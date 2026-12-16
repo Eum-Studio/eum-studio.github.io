@@ -253,6 +253,27 @@
     } catch (e) { return false; }
   }
 
+  /* ------------------------------------------------------- 결과 한 줄 공유 */
+  var SHARE_SITE = "https://eum-studio.github.io/Games/";
+
+  /* 결과 한 줄: `하루이음 · 게임명 기록 🟩🟩🟩 https://…/Games/`
+     어느 게임에서 복사해도 같은 모양이 되도록 문구를 한곳에서 만듭니다. */
+  function shareLine(game, record, blocks) {
+    var line = "하루이음 · " + game;
+    if (record) line += " " + record;
+    if (blocks) line += " " + blocks;
+    return line + " " + SHARE_SITE;
+  }
+
+  /* 등급(S~D)을 다섯 칸 블록으로 — 받은 사람이 한눈에 기록을 알아봅니다. */
+  function gradeBlocks(grade) {
+    var filled = { S: 5, A: 4, B: 3, C: 2, D: 1 }[grade];
+    if (typeof filled !== "number") filled = 3;
+    var out = "";
+    for (var i = 0; i < 5; i++) out += i < filled ? "🟩" : "⬜";
+    return out;
+  }
+
   var toastTimer = null;
   function toast(message) {
     var el = document.getElementById("toast");
@@ -407,6 +428,9 @@
     dayBefore: dayBefore,
     sound: { play: play, enabled: soundEnabled, set: setSound },
     copy: copy,
+    shareLine: shareLine,
+    gradeBlocks: gradeBlocks,
+    site: SHARE_SITE,
     toast: toast,
     modal: { open: openModal, close: closeModal },
     initCommon: initCommon

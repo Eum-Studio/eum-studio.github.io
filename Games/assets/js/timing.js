@@ -119,7 +119,6 @@
     setPhase("done");
     var grade = gradeOf(S.score);
     var res = HKX.submit("timing", S.score, "max");
-    var t = HK.today();
     HKX.finish({
       gameId: "timing",
       title: "오늘의 타이밍 " + S.score + "점",
@@ -127,10 +126,7 @@
       line: "10회 합산 " + S.score + " / " + MAX_SCORE + "점 · 등급 " + grade +
         " · PERFECT " + S.perfects + "회" +
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("timing", res.best)),
-      share: "하루이음 한 칸 멈춤 #" + t.number + " — " + S.score + "점 (" + grade + ")\n" +
-        "PERFECT " + S.perfects + "/10\n" +
-        "최고 " + HKX.format("timing", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/timing.html",
+      share: HK.shareLine("한 칸 멈춤", S.score + "점", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

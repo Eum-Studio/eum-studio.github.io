@@ -234,7 +234,6 @@
     updateHud();
     var grade = gradeOf(m);
     var res = HKX.submit("dodge", m, "max");
-    var t = HK.today();
     if (startBtn) startBtn.disabled = false;
     HKX.finish({
       gameId: "dodge",
@@ -242,10 +241,7 @@
       emoji: "🛣️ " + grade + " · " + m + "m",
       line: "버틴 거리 " + m + "m · 벽 " + S.passed + "개 통과 · 등급 " + grade +
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("dodge", res.best)),
-      share: "하루이음 세 길 피하기 #" + t.number + " — " + m + "m (" + grade + ")\n" +
-        "벽 " + S.passed + "개 통과 · 빛구슬 " + S.orbsGot + "개\n" +
-        "최고 " + HKX.format("dodge", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/dodge.html",
+      share: HK.shareLine("세 길 피하기", m + "m", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: crashed ? "wrong" : "win"
     });

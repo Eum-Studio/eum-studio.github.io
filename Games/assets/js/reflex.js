@@ -132,7 +132,6 @@
     var avg = average() || PENALTY;
     var grade = gradeOf(avg);
     var res = HKX.submit("reflex", avg, "min");
-    var t = HK.today();
     var rounds = list.map(function (v) { return HKX.format("reflex", v); }).join(" · ");
 
     if (startBtn) startBtn.disabled = false;
@@ -142,10 +141,7 @@
       title: "오늘의 반응 속도 " + avg + "ms",
       emoji: "⚡ " + grade + " · " + avg + "ms",
       line: "5회 평균 " + avg + "ms · 등급 " + grade + (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("reflex", res.best)),
-      share: "하루이음 눈치 반응 #" + t.number + " — 평균 " + avg + "ms (" + grade + ")\n" +
-        "회차 " + rounds + "\n" +
-        "최고 " + HKX.format("reflex", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/reflex.html",
+      share: HK.shareLine("눈치 반응", "평균 " + avg + "ms", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: res.record ? "win" : "ok"
     });

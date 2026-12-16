@@ -198,9 +198,9 @@
   }
 
   function shareText() {
-    var head = "하루이음 낱말 " + (practice ? "(연습)" : "#" + puzzleNumber) + " " +
-      (won ? guesses.length + "/" + Tries : "X/" + Tries);
-    return head + "\n" + renderEmoji() + "\n" + "https://eum-studio.github.io/Games/word.html";
+    var grid = renderEmoji().split("\n").join(" ");
+    return HK.shareLine(practice ? "낱말 추론(연습)" : "낱말 추론 #" + puzzleNumber,
+      won ? guesses.length + "/" + Tries : "X/" + Tries, grid);
   }
 
   function showResult() {
@@ -328,7 +328,7 @@
     if (els.shareBtn) {
       els.shareBtn.addEventListener("click", function () {
         HK.copy(shareText()).then(function (ok) {
-          HK.toast(ok ? "결과를 복사했어요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
+          HK.toast(ok ? "복사됨 — 붙여넣어 공유하세요" : "복사가 막혔어요. 길게 눌러 복사해 주세요");
         });
       });
     }

@@ -126,7 +126,6 @@
     setPhase("over");
     var meters = Math.max(0, Math.round(S.meters));
     var res = HKX.submit("jump", meters, "max");
-    var t = HK.today();
     var grade = meters >= 400 ? "S" : meters >= 280 ? "A" : meters >= 170 ? "B" : meters >= 80 ? "C" : "D";
     HKX.finish({
       gameId: "jump",
@@ -134,9 +133,7 @@
       emoji: "🏁 " + grade + " · " + meters + "m",
       line: "버틴 거리 " + meters + "m · 등급 " + grade +
         (res.record ? " · 최고 기록 갱신!" : " · 최고 " + HKX.format("jump", res.best)),
-      share: "하루이음 한 칸 점프 #" + t.number + " — " + meters + "m (" + grade + ")\n" +
-        "최고 " + HKX.format("jump", res.best) + "\n" +
-        "https://eum-studio.github.io/Games/jump.html",
+      share: HK.shareLine("한 칸 점프", meters + "m", HK.gradeBlocks(grade)),
       replay: startRun,
       sound: crashed ? "wrong" : "win"
     });

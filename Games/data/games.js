@@ -11,6 +11,29 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-18 네 번째 3종) ---- */
+  {
+    id: "aim", title: "한 칸 사격", file: "aim.html",
+    kind: "arcade", mechanism: "사격", unit: "개", mode: "max",
+    added: "2026-12-18", accent: "g-aim",
+    tagline: "움직이는 목표를 겨냥해 발사",
+    desc: "아래 포대에서 움직이는 목표물을 향해 탭해 쏩니다. 탄이 날아가는 시간이 있어 앞자리를 노려야 하고, 세 번 빗나가면 한 판이 끝납니다."
+  },
+  {
+    id: "trace", title: "한 줄 따라가기", file: "trace.html",
+    kind: "arcade", mechanism: "추적", unit: "m", mode: "max",
+    added: "2026-12-18", accent: "g-trace",
+    tagline: "구불길을 벗어나지 않게",
+    desc: "아래로 흘러내리는 구불구불한 빛의 길을 드래그해 따라갑니다. 시간이 갈수록 길이 좁아지고 굽이가 커지며, 길 벽에 닿으면 끝납니다."
+  },
+  {
+    id: "color", title: "한 줄 색맞춤", file: "color.html",
+    kind: "arcade", mechanism: "색맞춤", unit: "개", mode: "max",
+    added: "2026-12-18", accent: "g-color",
+    tagline: "색을 바꿔 관문 통과",
+    desc: "위에서 내려오는 관문의 색과 공의 색을 탭으로 맞춰 통과합니다. 색이 어긋난 채 부딪히면 끝나고, 통과한 관문 수가 기록입니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-17 세 번째 3종) ---- */
   {
     id: "stack", title: "한 칸 쌓기", file: "stack.html",

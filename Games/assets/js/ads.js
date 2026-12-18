@@ -141,7 +141,7 @@ window.HK_AD_CONFIG = {
     },
     side: {
       eyebrow: "다른 게임도 가볍게",
-      title: "지금 열린 게임 열두 가지",
+      title: "지금 열린 게임 열세 가지",
       text: "오늘의 세 칸 중 하나만 즐겨도 그날 기록이 남습니다.",
       label: "전체 게임 보기",
       href: "index.html#allGames"
@@ -149,7 +149,7 @@ window.HK_AD_CONFIG = {
     info: {
       eyebrow: "오늘의 게임",
       title: "새 게임은 매일 새로 열립니다",
-      text: "동적 게임 세 가지를 매일 새로 올리고, 날짜 퍼즐은 모두에게 같은 문제를 냅니다.",
+      text: "매일 새 동적 게임을 올리고, 날짜 퍼즐은 모두에게 같은 문제를 냅니다.",
       label: "오늘의 퍼즐로",
       href: "index.html"
     }

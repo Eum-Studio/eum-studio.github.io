@@ -23,7 +23,8 @@ window.HKX = (function () {
     balance: function (v) { return Math.round(v) + "초"; },
     aim: function (v) { return Math.round(v) + "개"; },
     trace: function (v) { return Math.round(v) + "m"; },
-    color: function (v) { return Math.round(v) + "개"; }
+    color: function (v) { return Math.round(v) + "개"; },
+    rhythm: function (v) { return Math.round(v) + "점"; }
   };
   var reduced = false;
   try {

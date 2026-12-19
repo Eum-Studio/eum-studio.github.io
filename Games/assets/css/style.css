@@ -1034,6 +1034,19 @@ img, svg { max-width: 100%; }
 .g-rhythm { --card-grad: linear-gradient(90deg, #34e7d4, #8b9cff); }
 .g-rhythm .game-icon { color: #0e7490; border-color: rgba(52, 231, 212, .32); }
 
+/* ==========================================================================
+   2026-12-20 — 동적 게임 3종 추가 (한 칸 뱀 · 아홉 굴 두더지 · 네 칸 블록)
+   --------------------------------------------------------------------------
+   * 카드 그라데이션과 아이콘 색만 게임별로 다릅니다. 무대·HUD·광고 규칙은 동일합니다.
+   * 세 게임 모두 포인터로 쓸기·탭하므로 무대 위 스크롤을 잠급니다(.arcade-stage--drag).
+   ========================================================================== */
+.g-snake { --card-grad: linear-gradient(90deg, #5df2df, #7c5cf7); }
+.g-mole { --card-grad: linear-gradient(90deg, #f0bb45, #ff8a5b); }
+.g-block { --card-grad: linear-gradient(90deg, #34e7d4, #a78bfa); }
+.g-snake .game-icon { color: #0f766e; border-color: rgba(93, 242, 223, .32); }
+.g-mole .game-icon { color: #b45309; border-color: rgba(240, 187, 69, .34); }
+.g-block .game-icon { color: #5b3bd6; border-color: rgba(167, 139, 250, .32); }
+
 /* 전체 게임 목록의 묶음 제목(동적 게임 / 날짜 퍼즐) */
 .game-group {
   display: flex;

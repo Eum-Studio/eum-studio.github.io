@@ -24,7 +24,10 @@ window.HKX = (function () {
     aim: function (v) { return Math.round(v) + "개"; },
     trace: function (v) { return Math.round(v) + "m"; },
     color: function (v) { return Math.round(v) + "개"; },
-    rhythm: function (v) { return Math.round(v) + "점"; }
+    rhythm: function (v) { return Math.round(v) + "점"; },
+    snake: function (v) { return Math.round(v) + "개"; },
+    mole: function (v) { return Math.round(v) + "마리"; },
+    block: function (v) { return Math.round(v) + "줄"; }
   };
   var reduced = false;
   try {

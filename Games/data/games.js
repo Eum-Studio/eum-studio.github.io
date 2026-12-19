@@ -12,6 +12,29 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-20 신규 3종) ---- */
+  {
+    id: "snake", title: "한 칸 뱀", file: "snake.html",
+    kind: "arcade", mechanism: "뱀", unit: "개", mode: "max",
+    added: "2026-12-20", accent: "g-snake",
+    tagline: "쓸어 방향 전환, 열매 먹고 길어지기",
+    desc: "15×15 격자 위의 뱀을 쓸어 방향을 바꿔 열매까지 이끕니다. 열매를 먹으면 몸이 한 칸 길어지고 빨라지며, 벽이나 자기 몸에 부딪히면 한 판이 끝납니다."
+  },
+  {
+    id: "mole", title: "아홉 굴 두더지", file: "mole.html",
+    kind: "arcade", mechanism: "두더지", unit: "마리", mode: "max",
+    added: "2026-12-20", accent: "g-mole",
+    tagline: "30초 동안 두더지를 탭으로 잡기",
+    desc: "3×3 아홉 굴에서 불쑥 올라오는 두더지를 30초 동안 탭해 잡습니다. 황금 두더지는 세 마리로 치고, 빈 굴을 누르면 1초가 줄어듭니다."
+  },
+  {
+    id: "block", title: "네 칸 블록", file: "block.html",
+    kind: "arcade", mechanism: "블록", unit: "줄", mode: "max",
+    added: "2026-12-20", accent: "g-block",
+    tagline: "조각을 옮기고 돌려 한 줄 지우기",
+    desc: "네 칸짜리 조각이 위에서 내려옵니다. 좌우로 옮기고 돌려 쌓아 가득 찬 줄을 지우세요. 지운 줄이 늘수록 빨라지고, 꼭대기까지 차면 한 판이 끝납니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-19 신규 1종) ---- */
   {
     id: "rhythm", title: "네 줄 리듬", file: "rhythm.html",

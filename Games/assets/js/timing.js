@@ -150,7 +150,7 @@
     var x0 = w * 0.075;
     var x1 = w * 0.925;
     var trackW = x1 - x0;
-    var trackH = Math.max(22, Math.round(h * 0.085));
+    var trackH = HKX.clamp(Math.round(h * 0.11), 26, 52);
     var cy = h * 0.54;
     var top = cy - trackH / 2;
 
@@ -207,7 +207,7 @@
     /* 막대 */
     var mx = x0 + trackW * S.pos;
     var barH = trackH * 2.5;
-    var barW = Math.max(9, Math.round(w * 0.016));
+    var barW = HKX.clamp(Math.round(w * 0.02), 10, 22);
     var barGrad = ctx.createLinearGradient(mx - barW, 0, mx + barW, 0);
     barGrad.addColorStop(0, "#22e0d0");
     barGrad.addColorStop(0.5, "#ffffff");
@@ -227,7 +227,7 @@
       var fade = S.phase === "stopped" ? Math.max(0, 1 - (t - S.flashAt) / 900) : 0.9;
       ctx.globalAlpha = fade;
       ctx.fillStyle = S.note === "PERFECT" ? "#22e0d0" : (S.note === "GOOD" ? "#a78bfa" : "#ff8a5b");
-      ctx.font = HKX.font(Math.min(30, w * 0.075), 900);
+      ctx.font = HKX.font(Math.min(38, w * 0.085), 900);
       ctx.fillText(S.note + "  +" + S.lastGain, w / 2, cy - trackH * 2.1);
       ctx.globalAlpha = 1;
     }

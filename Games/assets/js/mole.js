@@ -49,13 +49,13 @@
   function metrics() {
     var w = view.w;
     var h = view.h;
-    var pad = Math.max(10, Math.min(w, h) * 0.058);
-    var top = h * 0.12;
+    var pad = Math.max(8, Math.min(w, h) * 0.05);
+    var top = h * 0.11;
     var availW = w - pad * 2;
     var availH = h - top - pad;
     var cellW = availW / 3;
     var cellH = availH / 3;
-    var r = Math.max(12, Math.min(cellW, cellH) * 0.34);
+    var r = Math.max(14, Math.min(cellW, cellH) * 0.42);
     for (var i = 0; i < HOLES; i++) {
       var col = i % 3;
       var row = Math.floor(i / 3);
@@ -379,7 +379,7 @@
     var barPad = Math.max(12, w * 0.045);
     var barW = w - barPad * 2 - 54;
     var barY = Math.max(10, h * 0.045);
-    var barH = HKX.clamp(h * 0.024, 7, 13);
+    var barH = HKX.clamp(h * 0.03, 8, 15);
     var frac = Math.max(0, Math.min(1, S.timeLeft / DURATION));
     HKX.roundRect(ctx, barPad, barY, barW, barH, barH / 2);
     ctx.fillStyle = "rgba(255,255,255,.10)";
@@ -397,7 +397,7 @@
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(255,255,255,.82)";
-    ctx.font = HKX.font(HKX.clamp(h * 0.032, 11, 16), 800);
+    ctx.font = HKX.font(HKX.clamp(h * 0.036, 12, 18), 800);
     ctx.fillText(Math.max(0, Math.ceil(S.timeLeft)) + "초", w - barPad, barY + barH / 2 + 1);
 
     /* 아홉 굴 */

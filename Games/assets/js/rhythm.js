@@ -78,10 +78,10 @@
     var h = view.h;
     S.lineY = h * 0.80;
     S.laneW = w / LANES;
-    S.noteH = HKX.clamp(h * 0.046, 14, 26);
+    S.noteH = HKX.clamp(h * 0.058, 17, 30);
     S.noteW = Math.min(S.laneW * 0.62, S.noteH * 3.4);
-    S.goodWin = Math.max(24, h * 0.085);
-    S.perfectWin = Math.max(10, h * 0.036);
+    S.goodWin = Math.max(26, h * 0.09);
+    S.perfectWin = Math.max(11, h * 0.038);
   }
 
   function bpmAt(t) {

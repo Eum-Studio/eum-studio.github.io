@@ -42,11 +42,14 @@
   /* ------------------------------------------------------------------ 배치 */
   function metrics() {
     var w = view.w, h = view.h;
-    var side = Math.min(w * 0.90, h * 0.74);
+    var headerH = h * 0.12;      /* 단계 숫자 자리 */
+    var footerH = 22;            /* 점 표시·안내 자리 */
+    var avail = h - headerH - footerH;
+    var side = Math.min(w * 0.86, avail);
     GAP = side * 0.045;
     CELL = (side - GAP * 2) / 3;
     var gx = (w - side) / 2;
-    var gy = (h - side) / 2 + h * 0.02;
+    var gy = headerH + (avail - side) / 2;
     CELLS = [];
     for (var i = 0; i < 9; i++) {
       var r = Math.floor(i / 3), c = i % 3;
@@ -246,21 +249,23 @@
     }
 
     /* 진행 표시 */
+    var headerH = h * 0.12;
+    var headerY = headerH * 0.36;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(255,255,255,.9)";
-    ctx.font = HKX.font(Math.min(w * 0.07, 26), 900);
-    ctx.fillText(String(S.step), w / 2, h * 0.065);
+    ctx.font = HKX.font(Math.min(w * 0.058, 24), 900);
+    ctx.fillText(String(S.step), w / 2, headerY);
     ctx.fillStyle = "rgba(255,255,255,.42)";
     ctx.font = HKX.font(Math.min(11, w * 0.03), 700);
-    ctx.fillText("단계", w / 2, h * 0.065 + Math.min(w * 0.055, 20));
+    ctx.fillText("단계", w / 2, headerY + headerH * 0.42);
 
     if (S.phase === "input") {
       var dots = S.seq.length;
       var dx = w / 2 - ((dots - 1) * 10) / 2;
       for (var d = 0; d < dots; d++) {
         ctx.beginPath();
-        ctx.arc(dx + d * 10, h - 14, 3, 0, Math.PI * 2);
+        ctx.arc(dx + d * 10, h - 11, 3, 0, Math.PI * 2);
         ctx.fillStyle = d < S.inputIndex ? "#22e0d0" : "rgba(255,255,255,.22)";
         ctx.fill();
       }
@@ -269,7 +274,7 @@
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = "rgba(255,255,255,.4)";
       ctx.font = HKX.font(Math.min(11, w * 0.03), 700);
-      ctx.fillText("순서를 기억하세요", w / 2, h - 8);
+      ctx.fillText("순서를 기억하세요", w / 2, h - 6);
     }
   }
 

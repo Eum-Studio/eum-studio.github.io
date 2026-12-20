@@ -68,14 +68,19 @@
     var h = view.h;
     S.turret.x = w * 0.5;
     S.turret.y = h * 0.90;
-    S.turretR = HKX.clamp(h * 0.058, 14, 32);
+    S.turretR = HKX.clamp(h * 0.075, 17, 38);
     if (!S.aim.x && !S.aim.y) { S.aim.x = w * 0.5; S.aim.y = h * 0.25; }
     S.aim.x = HKX.clamp(S.aim.x, 0, w);
     S.aim.y = HKX.clamp(S.aim.y, 0, h);
   }
 
   function targetR() {
-    return HKX.clamp(view.h * 0.072, 14, 38);
+    return HKX.clamp(view.h * 0.085, 17, 46);
+  }
+
+  function spanNow() {
+    /* 가로로 넓어진 무대에서도 목표물이 지나가는 시간이 비슷하도록 기하평균을 씁니다 */
+    return Math.sqrt(view.w * view.h);
   }
 
   function shotSpeed() {
@@ -113,7 +118,7 @@
     var top = h * 0.09 + r;
     var bottom = h * 0.60 - r;
     var y = top + Math.random() * Math.max(1, bottom - top);
-    var sp = h * (0.16 + Math.random() * 0.10) * speedMul();
+    var sp = spanNow() * (0.155 + Math.random() * 0.10) * speedMul();
     var fromLeft = Math.random() < 0.5;
     var x = initial ? w * (0.18 + Math.random() * 0.64) : (fromLeft ? r : w - r);
     var vx = initial ? (Math.random() < 0.5 ? -sp : sp) : (fromLeft ? sp : -sp);
@@ -235,7 +240,7 @@
       if (t.x < t.r) { t.x = t.r; t.vx = Math.abs(t.vx); }
       if (t.x > w - t.r) { t.x = w - t.r; t.vx = -Math.abs(t.vx); }
       /* 너무 느린 목표는 최소 속도까지 가속해 멈춰 서지 않게 한다 */
-      var minSp = h * 0.13 * speedMul();
+      var minSp = spanNow() * 0.125 * speedMul();
       if (Math.abs(t.vx) < minSp) t.vx = (t.vx < 0 ? -1 : 1) * minSp;
       if (t.ring > 0) t.ring = Math.max(0, t.ring - dt * 3);
     }

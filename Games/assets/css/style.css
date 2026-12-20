@@ -689,17 +689,17 @@ img, svg { max-width: 100%; }
   .wrap { padding: 0 28px; }
   .game-page { padding: 18px 0 46px; }
   .game-page .wrap { padding: 0 24px; }
-  .game-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .game-shell { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; align-items: start; }
   .game-main { min-width: 0; }
   .game-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 84px; }
   .board { padding: 20px; }
-  .word-grid { max-width: 460px; }
+  .word-grid { max-width: 560px; }
   .tile.is-long { font-size: 15px; }
   .cell { min-height: 86px; }
   .cell .syl { font-size: 28px; }
   .j { min-width: 17px; height: 19px; font-size: 11.5px; }
   .mtile { min-height: 84px; font-size: 30px; }
-  body[data-game="word"] .board { max-width: 640px; margin: 0 auto; }
+  body[data-game="word"] .board { max-width: 760px; margin: 0 auto; }
   .tile { min-height: 74px; font-size: 15.5px; }
   .link-tiles { gap: 9px; }
   .hero-title { max-width: 20em; }
@@ -799,7 +799,7 @@ img, svg { max-width: 100%; }
 .arcade-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   border-radius: 16px;
   overflow: hidden;
   background: #14162f;
@@ -945,7 +945,7 @@ img, svg { max-width: 100%; }
 
 @media (min-width: 620px) {
   .game-list { grid-template-columns: repeat(2, 1fr); }
-  .arcade-stage { aspect-ratio: 16 / 10; }
+  .arcade-stage { aspect-ratio: 4 / 3; }
   .arcade-board { padding: 16px; }
 }
 
@@ -1090,6 +1090,9 @@ img, svg { max-width: 100%; }
 
 /* 게임 머리: 제목 한 줄 + 모드 링크 */
 @media (max-width: 619px) {
+  .game-page { padding: 8px 0 26px; }
+  .game-page .wrap { padding: 0 6px; }
+  .arcade-board { padding: 4px; }
   .game-page .game-title { flex: 1 1 auto; min-width: 0; }
   .game-page .mode-switch .is-on { display: none; }
   .game-page .mode-switch a { padding: 7px 12px; font-size: 12.5px; }
@@ -1111,39 +1114,50 @@ img, svg { max-width: 100%; }
 .board-tries { font-size: 13px; }
 .board-tries b { font-size: 14px; color: var(--ink); }
 
-/* 퍼즐: 칸·입력·타일을 크게 */
+/* 퍼즐: 칸·입력·타일을 크게 (2026-12-21 화면 확대에 맞춰 약 1.2배) */
 .word-grid { max-width: 100%; }
-.cell { min-height: 74px; }
-.cell .syl { font-size: 25px; }
+.cell { min-height: 80px; }
+.cell .syl { font-size: 27px; }
 .guess-form { gap: 10px; margin-top: 16px; }
 .guess-form input { padding: 15px 16px; font-size: 19px; }
 .guess-form .btn { padding: 14px 22px; font-size: 16px; }
-.mtile { min-height: 80px; font-size: 29px; }
+.mtile { min-height: 88px; font-size: 30px; }
 .math-nums { gap: 10px; }
-.mop { padding: 15px 0; font-size: 23px; }
+.mop { padding: 16px 0; font-size: 25px; }
 .link-tiles { gap: 8px; }
-.tile { min-height: 70px; font-size: 15px; }
+.tile { min-height: 78px; font-size: 15px; }
 .tile.is-long { font-size: 13.5px; }
 .link-bar { margin-top: 16px; }
 
 @media (min-width: 620px) {
   .hero { padding: 40px 0 10px; }
-  .word-grid { max-width: 420px; }
-  .cell { min-height: 96px; }
-  .cell .syl { font-size: 28px; }
-  .mtile { min-height: 90px; font-size: 31px; }
-  .tile { min-height: 80px; font-size: 16px; }
-  .hud-item b { font-size: 18px; }
+  .word-grid { max-width: 480px; }
+  .cell { min-height: 106px; }
+  .cell .syl { font-size: 31px; }
+  .mtile { min-height: 104px; font-size: 33px; }
+  .tile { min-height: 92px; font-size: 17px; }
+  .hud-item b { font-size: 19px; }
 }
 
 @media (min-width: 900px) {
-  .cell { min-height: 100px; }
-  .cell .syl { font-size: 31px; }
-  .mtile { min-height: 104px; font-size: 34px; }
-  .tile { min-height: 88px; font-size: 17px; }
-  .mop { font-size: 25px; }
+  .cell { min-height: 114px; }
+  .cell .syl { font-size: 35px; }
+  .j { min-width: 19px; height: 21px; font-size: 12.5px; }
+  .mtile { min-height: 122px; font-size: 39px; }
+  .tile { min-height: 102px; font-size: 19px; }
+  .tile.is-long { font-size: 17px; }
+  .mop { font-size: 28px; }
   .hud-item b { font-size: 20px; }
   .hud-label { font-size: 12px; }
+}
+
+/* PC(900px 이상): 무대를 16:9로 넓히고 사이드바를 240px로 줄여 화면을 키운다 */
+@media (min-width: 900px) {
+  .game-page { padding: 10px 0 40px; }
+  .arcade-stage { aspect-ratio: 16 / 9; }
+  .arcade-board { padding: 12px; }
+  .arcade-hud { margin-top: 8px; }
+  .arcade-toolbar { margin-top: 6px; }
 }
 
 /* 홈: 오늘의 세 칸 카드를 크게 */
@@ -1181,10 +1195,11 @@ img, svg { max-width: 100%; }
 .tile-desc { font-size: 13px; }
 
 /* 세로가 짧은 노트북(768~800px)에서도 무대·HUD·그만하기가 첫 화면에 함께 보이도록
-   무대 폭을 화면 높이에 맞춰 줄입니다(넓은 화면은 1260px 본문 폭을 그대로 씁니다). */
+   무대 폭을 화면 높이에 맞춰 줄입니다(넓은 화면은 무대 854×480 수준까지 씁니다).
+   16:9 무대 + 보드 여백·HUD·툴바·머리글(약 330px)을 뺀 높이로 계산합니다. */
 @media (min-width: 900px) {
   .game-page .game-main {
-    max-width: min(892px, max(560px, calc((100vh - 360px) * 1.6 + 40px)));
-    max-width: min(892px, max(560px, calc((100dvh - 360px) * 1.6 + 40px)));
+    max-width: min(960px, max(560px, calc((100vh - 325px) * 16 / 9 + 26px)));
+    max-width: min(960px, max(560px, calc((100dvh - 325px) * 16 / 9 + 26px)));
   }
 }

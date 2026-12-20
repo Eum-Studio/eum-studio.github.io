@@ -164,7 +164,7 @@
 
     var cx = w / 2;
     var cy = h * 0.53;
-    var R = Math.min(w, h) * 0.225;
+    var R = HKX.clamp(Math.min(w, h) * 0.30, 78, 138);
     var pulse = 0.5 + 0.5 * Math.sin(t / 420);
     var accent = S.phase === "signal" ? "#22e0d0" : (S.phase === "shown" ? "#a78bfa" : "#7c8cf7");
 
@@ -246,7 +246,7 @@
     }
 
     /* 하단 안내 (높이가 넉넉할 때만) */
-    if (h >= 300) {
+    if (h >= 240) {
       ctx.fillStyle = "rgba(255,255,255,.4)";
       ctx.font = HKX.font(Math.min(13, w * 0.036), 600);
       ctx.fillText("5회 평균이 오늘의 기록입니다 · 너무 빨리 누르면 +0.6초", cx, h - Math.max(16, h * 0.06));

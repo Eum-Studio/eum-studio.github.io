@@ -50,7 +50,7 @@
     var w = view.w;
     var h = view.h;
     S.ground = h * 0.80;
-    S.playerW = HKX.clamp(h * 0.115, 18, 42);
+    S.playerW = HKX.clamp(h * 0.14, 24, 54);
     S.playerH = S.playerW * 1.2;
     S.gravity = h * 4.3;
     S.jumpV = -h * 1.62;
@@ -104,9 +104,9 @@
 
   function spawn() {
     var h = view.h;
-    var heights = [0.11, 0.155, 0.2];
+    var heights = [0.125, 0.175, 0.22];
     var oh = h * heights[Math.floor(Math.random() * heights.length)];
-    var ow = HKX.clamp(view.w * 0.032, 12, 30);
+    var ow = HKX.clamp(view.w * 0.036, 14, 34);
     S.obstacles.push({ x: view.w + ow, w: ow, h: oh });
   }
 

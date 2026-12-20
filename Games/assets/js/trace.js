@@ -60,12 +60,12 @@
   function metrics() {
     var h = view.h;
     S.playerY = h * 0.70;
-    S.dotR = HKX.clamp(h * 0.026, 7, 14);
-    STEP = Math.max(16, Math.round(h * 0.072));
+    S.dotR = HKX.clamp(h * 0.03, 8, 15);
+    STEP = Math.max(16, Math.round(h * 0.075));
   }
 
-  function maxHalf() { return Math.min(view.w * 0.20, view.h * 0.26); }
-  function minHalf() { return Math.min(view.w * 0.085, view.h * 0.11); }
+  function maxHalf() { return Math.min(view.w * 0.21, view.h * 0.28); }
+  function minHalf() { return Math.min(view.w * 0.09, view.h * 0.125); }
 
   function halfNow() {
     var mh = maxHalf();

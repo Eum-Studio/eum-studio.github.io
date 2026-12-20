@@ -48,13 +48,13 @@
     var w = view.w;
     var h = view.h;
     var p = S.paddle;
-    p.w = HKX.clamp(w * 0.24, 56, 132);
-    p.h = HKX.clamp(h * 0.034, 8, 13);
-    p.y = h - Math.max(20, h * 0.09);
+    p.w = HKX.clamp(w * 0.26, 72, 168);
+    p.h = HKX.clamp(h * 0.042, 10, 17);
+    p.y = h - Math.max(24, h * 0.125);
     if (!p.x) p.x = w / 2;
     p.x = HKX.clamp(p.x, p.w / 2, Math.max(p.w / 2, w - p.w / 2));
-    S.ball.r = HKX.clamp(Math.min(w, h) * 0.028, 5, 9);
-    BASE = Math.max(120, h * 0.80);
+    S.ball.r = HKX.clamp(Math.min(w, h) * 0.034, 6, 12);
+    BASE = Math.max(120, Math.sqrt(w * h) * 0.80);
     MAX = BASE * 2.1;
   }
 

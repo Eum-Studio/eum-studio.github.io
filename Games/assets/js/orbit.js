@@ -62,12 +62,11 @@
     var w = view.w;
     var h = view.h;
     CX = w / 2;
-    PR = 7;
     CY = h * 0.5;
-    var room = Math.min(CY, h - CY) - PR * 2.6;
+    var room = Math.min(CY, h - CY) - Math.max(8, h * 0.03);
     R2 = Math.max(40, room);
     R1 = R2 / 1.36;
-    PR = HKX.clamp(R1 * 0.085, 4.2, 8);
+    PR = HKX.clamp(R1 * 0.10, 5, 12);
     S.r = S.hopping ? S.r : R1;
   }
 
@@ -259,7 +258,7 @@
     }
 
     /* 벽 */
-    var thick = HKX.clamp(R1 * 0.17, 8, 20);
+    var thick = HKX.clamp(R1 * 0.19, 10, 26);
     for (var i = 0; i < S.blocks.length; i++) {
       var b = S.blocks[i];
       ctx.save();

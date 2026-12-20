@@ -51,9 +51,9 @@
     var w = view.w, h = view.h;
     CX = w / 2;
     BASE_Y = h * 0.58;
-    L = Math.min(w * 0.42, h * 0.40, 170);
-    BALL_R = HKX.clamp(Math.min(w, h) * 0.034, 7, 13);
-    PLANK_T = HKX.clamp(h * 0.028, 8, 14);
+    L = Math.min(w * 0.42, h * 0.50, 200);
+    BALL_R = HKX.clamp(Math.min(w, h) * 0.042, 9, 16);
+    PLANK_T = HKX.clamp(h * 0.036, 10, 18);
   }
 
   function setPhase(phase) {

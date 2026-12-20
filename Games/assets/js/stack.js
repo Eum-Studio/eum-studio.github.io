@@ -55,7 +55,7 @@
   /* ------------------------------------------------------------------ 배치 */
   function metrics() {
     var h = view.h;
-    BH = HKX.clamp(Math.round(h * 0.062), 12, 26);
+    BH = HKX.clamp(Math.round(h * 0.082), 18, 34);
     BOTTOM = h - Math.max(16, h * 0.045);
     BASE_W = Math.max(60, view.w * 0.46);
     for (var i = 0; i < S.blocks.length; i++) {
@@ -143,7 +143,7 @@
 
     var dx = (m.x + m.w / 2) - (t.x + t.w / 2);
     var nx = left, nw = overlap;
-    var perfectWin = Math.min(7, Math.max(4, t.w * 0.06));
+    var perfectWin = Math.min(9, Math.max(5, t.w * 0.07));
     if (Math.abs(dx) <= perfectWin) {
       var grow = Math.min(t.w * 0.07, view.w * 0.03);
       nx = Math.max(0, left - grow / 2);
@@ -313,7 +313,7 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(255,255,255,.92)";
-    ctx.font = HKX.font(Math.min(w * 0.14, 46), 900);
+    ctx.font = HKX.font(Math.min(w * 0.14, 52), 900);
     ctx.fillText(String(S.height), w / 2, h * 0.115);
     ctx.fillStyle = "rgba(255,255,255,.42)";
     ctx.font = HKX.font(Math.min(11, w * 0.03), 700);

@@ -44,6 +44,8 @@
     cell: 20,
     ox: 0,
     oy: 0,
+    topPad: 0,
+    pillSide: false,
     particles: [],
     dragFrom: null,
     dragStart: null,
@@ -56,13 +58,21 @@
   function metrics() {
     var w = view.w;
     var h = view.h;
-    var pad = Math.max(7, Math.min(w, h) * 0.025);
-    var topPad = Math.max(26, h * 0.085);   /* 점수 알약 자리 */
-    var availH = h - topPad - pad;
-    var cell = Math.floor(Math.min((w - pad * 2) / COLS, availH / ROWS));
-    S.cell = Math.max(8, cell);
+    var pad = Math.max(4, Math.min(w, h) * 0.022);
+    var full = Math.floor(Math.min((w - pad * 2) / COLS, (h - pad * 2) / ROWS));
+    var topPad = Math.max(26, h * 0.095);   /* 점수 알약 자리 */
+    var withTop = Math.floor(Math.min((w - pad * 2) / COLS, (h - topPad - pad) / ROWS));
+    /* 좌우 여백이 넉넉하면(PC) 점수 알약을 옆에 두고 격자를 화면 높이 가득 키웁니다 */
+    S.pillSide = (w - full * COLS) >= 120;
+    if (S.pillSide) {
+      S.cell = Math.max(8, full);
+      S.topPad = pad;
+    } else {
+      S.cell = Math.max(8, withTop);
+      S.topPad = topPad;
+    }
     S.ox = Math.round((w - S.cell * COLS) / 2);
-    S.oy = Math.round(topPad + (availH - S.cell * ROWS) / 2);
+    S.oy = Math.round(S.topPad + (h - S.topPad - pad - S.cell * ROWS) / 2);
   }
 
   function cellCenter(cx, cy) {
@@ -427,18 +437,25 @@
     }
     ctx.globalAlpha = 1;
 
-    /* 점수 알약 */
+    /* 점수 알약 — 좌우 여백이 넓으면(PC) 격자 왼쪽에, 좁으면 격자 위에 둡니다 */
     if (S.phase !== "idle") {
       var label = S.eaten + "개 · " + S.snake.length + "칸";
-      var fs = HKX.clamp(Math.min(w, h) * 0.060, 13, 24);
+      var fs = S.pillSide ? HKX.clamp(Math.min(w, h) * 0.06, 14, 24)
+        : HKX.clamp(Math.min(w, h) * 0.052, 12, 22);
       ctx.font = HKX.font(fs, 900);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       var tw = ctx.measureText(label).width;
       var pillW = tw + fs * 1.3;
       var pillH = fs * 1.6;
-      var px = w / 2 - pillW / 2;
-      var py = Math.max(4, S.oy - pillH - 8);
+      var px, py;
+      if (S.pillSide) {
+        px = Math.max(6, S.ox / 2 - pillW / 2);
+        py = h * 0.5 - pillH / 2;
+      } else {
+        px = w / 2 - pillW / 2;
+        py = Math.max(2, S.oy - pillH - 4);
+      }
       HKX.roundRect(ctx, px, py, pillW, pillH, pillH / 2);
       ctx.fillStyle = "rgba(8,10,30,.68)";
       ctx.fill();
@@ -446,7 +463,7 @@
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.fillStyle = "rgba(255,255,255,.95)";
-      ctx.fillText(label, w / 2, py + pillH / 2 + 0.5);
+      ctx.fillText(label, px + pillW / 2, py + pillH / 2 + 0.5);
     }
 
     ctx.restore();

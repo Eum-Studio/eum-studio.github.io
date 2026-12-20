@@ -55,7 +55,7 @@
     var w = view.w;
     var h = view.h;
     S.laneW = w / LANES;
-    S.player.w = HKX.clamp(S.laneW * 0.36, 18, 40);
+    S.player.w = HKX.clamp(S.laneW * 0.36, 22, 50);
     S.player.h = S.player.w * 1.06;
     S.player.y = h * 0.79;
     if (!S.laneX) S.laneX = S.laneW * (S.lane + 0.5);
@@ -128,7 +128,7 @@
     }
     var count = two ? 2 : 1;
     var blocked = order.slice(0, count);
-    var oh = HKX.clamp(h * (0.075 + Math.random() * 0.05), 14, 40);
+    var oh = HKX.clamp(h * (0.09 + Math.random() * 0.06), 18, 50);
     var ow = S.laneW * 0.56;
     for (var b = 0; b < blocked.length; b++) {
       S.obstacles.push({
@@ -146,7 +146,7 @@
         lane: fl,
         x: laneCenter(fl),
         y: -oh - 22,
-        r: HKX.clamp(S.laneW * 0.12, 7, 13),
+        r: HKX.clamp(S.laneW * 0.12, 8, 16),
         got: false
       });
     }
@@ -290,7 +290,7 @@
     }
 
     /* 흐르는 점선 */
-    var gap = 54;
+    var gap = HKX.clamp(Math.round(h * 0.12), 46, 72);
     var off = S.scroll % gap;
     ctx.strokeStyle = "rgba(124,140,247,.5)";
     ctx.lineWidth = 2.4;

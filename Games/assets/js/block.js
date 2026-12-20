@@ -124,7 +124,7 @@
   function metrics() {
     var w = view.w;
     var h = view.h;
-    var pad = Math.max(6, Math.min(w, h) * 0.028);
+    var pad = Math.max(4, Math.min(w, h) * 0.02);
     var cell = Math.floor(Math.min((w - pad * 2) / COLS, (h - pad * 2) / ROWS));
     S.cell = Math.max(10, cell);
     S.bw = S.cell * COLS;

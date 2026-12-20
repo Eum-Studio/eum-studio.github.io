@@ -67,8 +67,8 @@
   function metrics() {
     var h = view.h;
     S.playerY = h * 0.78;
-    S.playerR = HKX.clamp(h * 0.058, 15, 34);
-    S.gateH = HKX.clamp(h * 0.038, 11, 19);
+    S.playerR = HKX.clamp(h * 0.082, 18, 42);
+    S.gateH = HKX.clamp(h * 0.048, 13, 24);
     S.gapW = S.playerR * 2.8;
   }
 

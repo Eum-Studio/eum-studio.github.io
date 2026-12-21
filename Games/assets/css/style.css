@@ -390,7 +390,7 @@ img, svg { max-width: 100%; }
 .game-page .wrap { max-width: var(--max-wide); padding: 0 12px; }
 .game-shell { display: flex; flex-direction: column; gap: 12px; }
 
-.game-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 6px; }
+.game-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 10px; }
 .game-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .game-kicker {
   display: inline-flex; align-items: center; gap: 8px;
@@ -1151,10 +1151,13 @@ img, svg { max-width: 100%; }
   .hud-label { font-size: 12px; }
 }
 
-/* PC(900px 이상): 무대를 16:9로 넓히고 사이드바를 240px로 줄여 화면을 키운다 */
+/* PC(900px 이상): 무대를 넓히고 사이드바를 240px로 줄여 화면을 키운다.
+   2026-12-22 사용자 지시: 16:9 → 16:10으로 아래(세로 방향 포함)로 더 키우고,
+   헤드라인과 게임 화면 사이 여백을 넉넉히 두어 무대를 살짝 아래로 내린다. */
 @media (min-width: 900px) {
   .game-page { padding: 10px 0 40px; }
-  .arcade-stage { aspect-ratio: 16 / 9; }
+  .game-page .game-head { margin-bottom: 20px; }
+  .arcade-stage { aspect-ratio: 16 / 10; }
   .arcade-board { padding: 12px; }
   .arcade-hud { margin-top: 8px; }
   .arcade-toolbar { margin-top: 6px; }
@@ -1194,14 +1197,17 @@ img, svg { max-width: 100%; }
 .tile-name { font-size: 15.5px; }
 .tile-desc { font-size: 13px; }
 
-/* 세로가 짧은 노트북(768~800px)에서도 무대·HUD·그만하기가 첫 화면에 함께 보이도록
-   무대 폭을 화면 높이에 맞춰 줄입니다(넓은 화면은 무대 854×480 수준까지 씁니다).
-   16:9 무대 + 보드 여백·HUD·툴바·머리글(약 330px)을 뺀 높이로 계산합니다. */
+/* ==========================================================================
+   2026-12-22 — 게임 화면 크기 고정 (뷰포트 높이 연동 제거 · 사용자 지시)
+   --------------------------------------------------------------------------
+   * 이전에는 브라우저 탭·주소창이 나타나거나 사라질 때(뷰포트 높이 변화)마다
+     .game-main 폭을 100vh/100dvh 기준으로 줄여서 게임 화면이 작아졌습니다.
+     이제 폭 제한을 두지 않아, 화면 높이와 무관하게 카드 가로폭(1fr 열) 그대로
+     무대가 고정됩니다.
+   * 무대 크기는 PC에서 16:10 비율로 아래(세로 방향 포함)로 더 키웠습니다.
+   ========================================================================== */
 @media (min-width: 900px) {
-  .game-page .game-main {
-    max-width: min(960px, max(560px, calc((100vh - 325px) * 16 / 9 + 26px)));
-    max-width: min(960px, max(560px, calc((100dvh - 325px) * 16 / 9 + 26px)));
-  }
+  .game-page .game-main { max-width: none; }
 }
 
 /* ==========================================================================

@@ -27,7 +27,8 @@ window.HKX = (function () {
     rhythm: function (v) { return Math.round(v) + "점"; },
     snake: function (v) { return Math.round(v) + "개"; },
     mole: function (v) { return Math.round(v) + "마리"; },
-    block: function (v) { return Math.round(v) + "줄"; }
+    block: function (v) { return Math.round(v) + "줄"; },
+    putt: function (v) { return Math.round(v) + "홀"; }
   };
   var reduced = false;
   try {

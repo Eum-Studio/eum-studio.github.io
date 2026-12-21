@@ -390,7 +390,7 @@ img, svg { max-width: 100%; }
 .game-page .wrap { max-width: var(--max-wide); padding: 0 12px; }
 .game-shell { display: flex; flex-direction: column; gap: 12px; }
 
-.game-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.game-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 6px; }
 .game-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .game-kicker {
   display: inline-flex; align-items: center; gap: 8px;
@@ -1203,3 +1203,12 @@ img, svg { max-width: 100%; }
     max-width: min(960px, max(560px, calc((100dvh - 325px) * 16 / 9 + 26px)));
   }
 }
+
+/* ==========================================================================
+   2026-12-22 — 동적 게임 추가 (한 홀 퍼팅)
+   --------------------------------------------------------------------------
+   * 끌어서 방향·세기를 정하는 퍼팅 게임. 카드 그라데이션과 아이콘 색만
+     게임별로 다르고 무대·HUD·광고 규칙은 기존 16종과 동일합니다.
+   ========================================================================== */
+.g-putt { --card-grad: linear-gradient(90deg, #12b886, #22e0d0); }
+.g-putt .game-icon { color: #0b7a5f; border-color: rgba(18, 184, 134, .28); }

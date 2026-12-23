@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 줄 깨기 — 패들로 벽돌을 깨는 아케이드 | 하루이음</title>
+<meta name="description" content="패들을 좌우로 움직여 공을 튕겨 위쪽 벽돌을 깨는 동적 미니게임. 콤보가 이어질수록 점수 배수가 올라가고, 벽돌을 다 깨면 다음 단계로 넘어갑니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://eum-studio.github.io/Games/brick.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="하루이음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한 줄 깨기 — 패들로 벽돌을 깨는 아케이드 | 하루이음">
+<meta property="og:description" content="패들로 공을 튕겨 벽돌을 깨는 짧은 아케이드. 콤보 배수와 단계별 배치, 최고 기록은 브라우저에 남습니다.">
+<meta property="og:url" content="https://eum-studio.github.io/Games/brick.html">
+<meta property="og:image" content="https://eum-studio.github.io/Games/assets/img/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14162f">
+<meta name="google-adsense-account" content="ca-pub-4659740942773066">
+<meta name="naver-site-verification" content="cbdb818aa2982820022f46deac7fc4cd27b72416">
+<meta name="google-site-verification" content="-vf8beqqq_z0qIx0wGO8GoXndQF-ZUNi3xJti7qgkY8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4659740942773066" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CE0N0MQ63E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CE0N0MQ63E');
+</script>
+<link rel="stylesheet" href="assets/css/style.css?v=13">
+</head>
+<body data-game="brick">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="하루이음 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="하루이음 로고">
+        <defs><linearGradient id="hkBrandG" x1="2" y1="1" x2="38" y2="39" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#4f46e5"/><stop offset=".52" stop-color="#7c5cf7"/><stop offset="1" stop-color="#22b8cf"/>
+        </linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#hkBrandG)"/>
+        <rect x="8.5" y="8.5" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".96"/>
+        <rect x="22.1" y="8.5" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".58"/>
+        <rect x="8.5" y="22.1" width="9.4" height="9.4" rx="2.6" fill="#ffffff" opacity=".58"/>
+        <rect x="22.1" y="22.1" width="9.4" height="9.4" rx="2.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="3 2.2" opacity=".92"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><span class="wm-a">하루</span><span class="wm-em">이음</span></span>
+        <span class="brand-sub">가벼운 휴식 · 미니게임</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <div class="nav-scroll">
+        <a href="index.html">오늘의 게임</a>
+        <a href="index.html#arcadeGames">동적 게임</a>
+        <a href="index.html#puzzleGames">퍼즐</a>
+        <a href="guide.html">이용안내</a>
+      </div>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="효과음 끄기"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="game-page">
+  <div class="wrap game-shell">
+    <div class="game-main">
+      <div class="game-head">
+        <h1 class="game-title">패들로 공을 튕겨 벽돌을 깨세요</h1>
+        <div class="mode-switch">
+          <span class="is-on" data-mode-label>오늘의 게임</span>
+          <a href="index.html#allGames">게임 목록</a>
+        </div>
+      </div>
+
+      <div class="board arcade-board" id="brickStage" data-phase="idle" data-score="0" data-lives="3" data-level="1" tabindex="0" role="application" aria-label="한 줄 깨기 게임 영역">
+        <div class="board-top">
+          <span class="board-hint">패들 드래그 · Space 발사</span>
+          <span class="board-tries">최고 <b data-arcade-best="brick">—</b></span>
+        </div>
+
+        <div class="arcade-stage arcade-stage--drag">
+          <canvas id="brickCanvas" class="arcade-canvas" aria-label="패들로 공을 튕겨 벽돌을 깨는 게임 화면"></canvas>
+          <div class="arcade-overlay" id="brickOverlay">
+            <p class="arcade-overline">한 줄 깨기</p>
+            <h2 class="arcade-headline">벽돌을 모두 깨세요</h2>
+            <button class="btn btn-primary" type="button" id="brickStart">시작하기</button>
+            <p class="arcade-keys">화면 드래그 · ←/→ 패들 · Space 발사</p>
+          </div>
+        </div>
+
+        <div class="arcade-hud">
+          <div class="hud-item"><span class="hud-label">점수</span><b id="brickScore">0점</b></div>
+          <div class="hud-item"><span class="hud-label">남은 기회</span><b id="brickLives">3번</b></div>
+          <div class="hud-item"><span class="hud-label">단계</span><b id="brickLevel">1단계</b></div>
+        </div>
+
+        <div class="arcade-toolbar">
+          <button class="btn btn-ghost btn-sm" type="button" id="brickStop" disabled>그만하기</button>
+        </div>
+      </div>
+
+      <!-- 게임 보드·입력 영역을 가리지 않는 자리의 광고: 보드 바로 아래(와이드 화면에서는 숨김).
+           쿠팡 파트너스 위젯은 보일 때만 로드되고, 높이(140px)를 미리 잡아 레이아웃 이동이 없습니다. -->
+      <div class="inline-ad">
+        <div class="inline-ad-head">
+          <span class="inline-ad-label">광고</span>
+          <span class="inline-ad-note">쿠팡 파트너스</span>
+        </div>
+        <div class="coupang-slot" data-coupang-widget><p class="coupang-fallback">추천 상품을 불러오는 중입니다</p></div>
+        <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+
+    </div>
+
+    <aside class="game-side" aria-label="다른 게임">
+      <div class="panel">
+        <h2 class="panel-title">다른 게임</h2>
+        <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="putt.html">다음 게임 · 한 홀 퍼팅</a>
+          <a class="btn btn-ghost btn-sm" href="snake.html">한 칸 뱀</a>
+          <a class="btn btn-ghost btn-sm" href="mole.html">아홉 굴 두더지</a>
+          <a class="btn btn-ghost btn-sm" href="index.html#allGames">전체 게임</a>
+        </div>
+      </div>
+      <div class="ad-block side-ad-block">
+        <p class="ad-label">광고</p>
+        <div class="ad-slot side-ad" data-slot="side" aria-hidden="true"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="resultModal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <button class="modal-close" type="button" data-modal-close aria-label="닫기">✕</button>
+    <p class="modal-eyebrow" id="resultEyebrow">하루이음 · 동적 게임</p>
+    <h2 class="modal-title" id="resultTitle">결과</h2>
+    <div class="result-emoji" id="resultEmoji" aria-live="polite"></div>
+    <p class="result-line" id="resultLine"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" id="shareBtn" data-modal-focus>결과 복사</button>
+      <button class="btn btn-ghost" type="button" id="replayBtn">다시 하기</button>
+    </div>
+    <div class="ad-slot modal-ad" style="--ad-h:180px" data-slot="modal" aria-hidden="true"></div>
+    <p class="modal-foot">보드·입력 영역을 가리지 않는 자리에만 광고를 둡니다.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-text"><span class="brand-name"><span class="wm-a">하루</span><span class="wm-em">이음</span></span></span>
+      </div>
+      <p class="footer-note">가벼운 휴식, 매일 바뀌는 미니게임. 문제와 화면은 모두 직접 만들어 이 사이트에서만 제공합니다.</p>
+      <p class="disclosure">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <div>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="guide.html">이용안내</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+      </nav>
+      <div class="sibling-links">
+        <a href="https://eum-studio.github.io/Prize/">기출이음 — 자격증 기출 CBT 1,480문항</a>
+        <a href="https://eum-studio.github.io/Blog/">기준이음 · 생활 정보</a>
+        <a href="https://www.youtube.com/channel/UCwHVXyWldxmwQq6mH-HA8TQ">피치 쇼츠</a>
+      </div>
+      <p class="footer-copy">© 2026 하루이음. 문제·화면·효과음은 자체 제작입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/return-banner.js?v=1"></script>
+<script src="assets/js/core.js?v=3"></script>
+<script src="assets/js/ads.js?v=1"></script>
+<script src="assets/js/arcade.js?v=9"></script>
+<script src="assets/js/brick.js?v=1"></script>
+</body>
+</html>

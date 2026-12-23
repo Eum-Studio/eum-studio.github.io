@@ -77,7 +77,7 @@ https://eum-studio.github.io/Prize/sitemap.xml 200 (loc 14개)
 | 허브 | 4번째 카드(`DAILY GAMES · 데일리 미니게임`, 링크 `/Games/`) + 상단 내비 `하루이음` + 바로 가기 4번째 열 |
 | 통합 sitemap | `build_hub.py`가 `Games/sitemap.xml`에서 **대표 4개 URL**(`/Games/`, `word.html`, `math.html`, `link.html`)만 골라 넣는다 → 총 **41 URL** |
 | robots | `Sitemap: .../Games/sitemap.xml` 한 줄 추가 (4줄) |
-| 연동 방향 | 허브 → 하루이음은 카드·내비·바로 가기 링크. **하루이음 → CBT 링크는 두지 않고**, CBT 결과 화면에서 `?from=cbt`로 넘어온 방문자에게만 하루이음이 복귀 배너를 띄운다 |
+| 연동 방향 | 허브 → 하루이음은 카드·내비·바로 가기 링크. CBT 결과 화면에서 `?from=cbt`로 넘어온 방문자에게만 하루이음이 복귀 배너를 띄운다. (2026-12-23 사용자 승인 교차링크 개선으로 모든 하루이음 페이지 푸터 '함께하는 곳'에 기출이음 형제 사이트 링크 1개를 추가 — 게임 화면 안내·선택지는 종전대로 없음) |
 
 ### 배포 절차 (하루이음을 고칠 때)
 
@@ -91,3 +91,15 @@ git add -A && git commit -m "feat(games): 하루이음 배포" && git push
 ```
 
 - `Games/`에는 배포 산출물만 둔다. `verify.py`·`set_base.py`·`SOLUTIONS.md`·`benchmark_notes.md`·`DEPLOY.md` 같은 제작용 파일은 올리지 않는다(정답 유출 방지).
+
+
+## 배포 기록 (2026-12-23) — 하루이음 푸터 → 기출이음 링크·guide → 망각곡선 글 링크
+
+| 항목 | 결과 |
+|---|---|
+| 커밋 | `f02a21a` (`feat(games,links): 하루이음 푸터에 기출이음(1,480문항) 링크 추가, guide의 아홉 칸 기억 설명에 망각곡선 글 링크 추가`) |
+| 변경 | `Games/*.html` 24페이지(404 제외) 푸터 `.sibling-links`에 `기출이음 — 자격증 기출 CBT 1,480문항` 링크 추가 · `Games/guide.html` '아홉 칸 기억' 설명 아래 기준이음 `망각곡선-복습-간격-공부법` 글로 가는 문맥 링크 추가 |
+| 원본 | `sites/daily-games/`(같은 24개 파일)에서 검증 후 동기화. `daily-games/verify.py` `check_bridge`를 새 규칙(푸터 형제 링크 1개만 허용·게임 안내/선택지 없음·404 제외)으로 갱신 |
+| 검증 | `sites/daily-games`: `verify.py` 통과 2800 · 실패 0, `verify.py --browser`(Playwright) 통과 3432 · 실패 0 |
+| 라이브 | `https://eum-studio.github.io/Games/`·`guide.html` 포함 사이트맵 24 URL HTTP 200, 푸터 링크·guide 링크 반영 확인 |
+| IndexNow | Games 24 URL(사이트맵 기준) 포함 72 URL 통보 → HTTP 200 |

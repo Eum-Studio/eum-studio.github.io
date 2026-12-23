@@ -70,6 +70,11 @@
   footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:.85rem}
   footer a{color:var(--sub)}
   .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 8px}
+  section.map p{margin:0 0 10px;font-size:.95rem}
+  section.map p:last-child{margin-bottom:0}
+  .principles{margin:0;padding-left:18px;font-size:.95rem}
+  .principles li{margin:0 0 8px}
+  .principles li:last-child{margin-bottom:0}
   @media (max-width:720px){
     .grid{grid-template-columns:1fr}
     .cols{grid-template-columns:1fr;gap:14px}
@@ -169,6 +174,34 @@
     </div>
   </section>
 
+  <section class="map" id="about">
+    <h2>이 사이트들에 대하여</h2>
+    <p>생활 정보와 학습 도구를 네 갈래로 운영합니다. 유튜브 ‘피치’는 생활 정보를 1분 쇼츠와 30분 음악 영상으로 전하고, ‘기출이음’은 자격증 기출문제 CBT, ‘하루이음’은 데일리 미니게임, ‘기준이음’은 공식 원문으로 확인한 생활 제도 정보 글을 제공합니다. 네 사이트 모두 회원가입이나 앱 설치 없이 브라우저에서 바로 열립니다.</p>
+    <p>기출이음에는 공인중개사(제34~37회)·주택관리사(제26~29회)·감정평가사(제37회 1차 1·2교시) 기출문제를 수록하고 있고, 기준이음에는 세금·부동산·자격증·생활금융 글을, 하루이음에는 동적 게임과 퍼즐을 꾸준히 더해 갑니다.</p>
+  </section>
+
+  <section class="map" id="principles">
+    <h2>운영·검증 원칙</h2>
+    <ul class="principles">
+      <li><b>공식 원문 확인</b> — 법령은 국가법령정보센터에서 조문과 시행일을 확인하고, 세율·기한·제도는 담당 기관의 안내를 봅니다.</li>
+      <li><b>기준일과 출처 표시</b> — 글마다 최종 확인일과 근거 자료를 적습니다. 제도가 바뀌면 기준일을 올려 고칩니다.</li>
+      <li><b>기출문제 출처</b> — 한국산업인력공단 Q-Net이 공개한 시험문제지와 최종정답(공공누리 제1유형, 출처표시)을 쓰고, 문제·정답을 문항별로 대조합니다. 해설은 직접 작성하며 공단의 공식 해설이 아닙니다.</li>
+      <li><b>직접 제작</b> — 게임과 퍼즐의 문제·화면·효과음, 계산기의 계산식과 예시는 이 사이트를 위해 직접 만듭니다.</li>
+      <li><b>광고 구분</b> — 광고와 제휴 링크는 본문과 구분해 표시하고, 클릭을 유도하는 자리에 두지 않습니다.</li>
+      <li><b>정정 요청</b> — 틀린 내용은 아래 문의·오류 신고 페이지로 알려 주시면 확인 후 고칩니다.</li>
+    </ul>
+  </section>
+
+  <section class="map" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <p><b>사이트 이용은 무료인가요?</b> 네. 기출이음의 문제·해설, 기준이음의 정보 글과 계산기, 하루이음의 게임은 모두 무료이고 회원가입도 필요하지 않습니다.</p>
+    <p><b>회원가입이나 앱 설치가 필요한가요?</b> 필요 없습니다. 모든 페이지는 브라우저에서 바로 열리고, 오답노트·최고 기록 같은 개인 기록은 서버가 아니라 내 브라우저에만 저장됩니다.</p>
+    <p><b>기출문제와 정보의 출처는 어디인가요?</b> 기출문제는 한국산업인력공단 Q-Net이 공개한 시험문제지와 최종정답(공공누리 제1유형)을 쓰고, 생활 정보 글은 법령과 정부 부처·공공기관 안내를 확인해 글마다 출처와 기준일을 적습니다.</p>
+    <p><b>정보는 언제 기준인가요?</b> 각 글 첫머리에 최종 확인일을 적습니다. 제도가 바뀌면 바뀐 시점의 기준으로 다시 확인해 고칩니다.</p>
+    <p><b>오류를 발견하면 어떻게 신고하나요?</b> 기출이음 문의 페이지(github.com/Eum-Studio/Prize/issues), 기준이음 문의 페이지, 하루이음 문의 페이지에서 알려 주세요. 확인 후 해당 글을 수정합니다.</p>
+    <p><b>광고는 어디에 있나요?</b> 광고는 본문과 게임 화면을 가리지 않는 자리에만 두며, 오클릭을 유도하는 위치에는 두지 않습니다.</p>
+  </section>
+
   <footer>
     <nav class="foot-links" aria-label="안내">
       <a href="/Blog/about.html">기준이음 소개</a>
@@ -187,6 +220,9 @@
  {"@type":"ListItem","position":2,"name":"기출이음","url":"https://eum-studio.github.io/Prize/"},
  {"@type":"ListItem","position":3,"name":"하루이음","url":"https://eum-studio.github.io/Games/"},
  {"@type":"ListItem","position":4,"name":"기준이음","url":"https://eum-studio.github.io/Blog/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사이트 이용은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 기출이음의 문제·해설, 기준이음의 정보 글과 계산기, 하루이음의 게임은 모두 무료이고 회원가입도 필요하지 않습니다."}}, {"@type": "Question", "name": "회원가입이나 앱 설치가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "필요 없습니다. 모든 페이지는 브라우저에서 바로 열리고, 오답노트·최고 기록 같은 개인 기록은 서버가 아니라 내 브라우저에만 저장됩니다."}}, {"@type": "Question", "name": "기출문제와 정보의 출처는 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기출문제는 한국산업인력공단 Q-Net이 공개한 시험문제지와 최종정답(공공누리 제1유형)을 쓰고, 생활 정보 글은 법령과 정부 부처·공공기관 안내를 확인해 글마다 출처와 기준일을 적습니다."}}, {"@type": "Question", "name": "정보는 언제 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "각 글 첫머리에 최종 확인일을 적습니다. 제도가 바뀌면 바뀐 시점의 기준으로 다시 확인해 고칩니다."}}, {"@type": "Question", "name": "오류를 발견하면 어떻게 신고하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기출이음 문의 페이지(github.com/Eum-Studio/Prize/issues), 기준이음 문의 페이지, 하루이음 문의 페이지에서 알려 주세요. 확인 후 해당 글을 수정합니다."}}, {"@type": "Question", "name": "광고는 어디에 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "광고는 본문과 게임 화면을 가리지 않는 자리에만 두며, 오클릭을 유도하는 위치에는 두지 않습니다."}}]}
 </script>
 </body>
 </html>

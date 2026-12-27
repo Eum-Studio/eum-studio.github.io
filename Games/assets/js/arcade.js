@@ -30,7 +30,9 @@ window.HKX = (function () {
     block: function (v) { return Math.round(v) + "줄"; },
     putt: function (v) { return Math.round(v) + "홀"; },
     brick: function (v) { return Math.round(v) + "점"; },
-    drop: function (v) { return Math.round(v) + "점"; }
+    drop: function (v) { return Math.round(v) + "점"; },
+    flip: function (v) { return Math.round(v) + "m"; },
+    rope: function (v) { return Math.round(v) + "번"; }
   };
   var reduced = false;
   try {

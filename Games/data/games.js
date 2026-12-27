@@ -12,6 +12,22 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-28 신규 2종) ---- */
+  {
+    id: "flip", title: "한 줄 뒤집기", file: "flip.html",
+    kind: "arcade", mechanism: "뒤집기", unit: "m", mode: "max",
+    added: "2026-12-28", accent: "g-flip",
+    tagline: "중력을 뒤집어 천장과 바닥을 오가며 장애물 피하기",
+    desc: "달려가는 공이 탭할 때마다 중력을 뒤집어 천장과 바닥 사이를 오갑니다. 위아래에서 솟은 장애물을 피해 버틴 거리가 기록이고, 별을 먹으면 +4m입니다."
+  },
+  {
+    id: "rope", title: "한 줄 줄넘기", file: "rope.html",
+    kind: "arcade", mechanism: "줄넘기", unit: "번", mode: "max",
+    added: "2026-12-28", accent: "g-rope",
+    tagline: "줄이 발밑을 지나는 순간 점프해 넘기",
+    desc: "좌우로 도는 줄이 발밑을 지나는 순간 탭해 뛰어넘습니다. 박자를 맞출수록 빨라지고, 세 번 걸리면 한 판이 끝납니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-26 신규 1종) ---- */
   {
     id: "drop", title: "한 줄 떨구기", file: "drop.html",

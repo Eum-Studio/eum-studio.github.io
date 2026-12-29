@@ -12,6 +12,22 @@
      verify.py의 PAGES·SITEMAP_PAGES를 함께 갱신합니다.
    ========================================================================== */
 window.HK_GAMES = [
+  /* ---- 동적 아케이드 (2026-12-30 신규 2종) ---- */
+  {
+    id: "match", title: "여섯 칸 맞추기", file: "match.html",
+    kind: "arcade", mechanism: "맞바꾸기", unit: "점", mode: "max",
+    added: "2026-12-30", accent: "g-match",
+    tagline: "이웃한 두 알을 바꿔 세 알 이상 맞추기",
+    desc: "여섯 줄 판에서 이웃한 두 알을 탭해 자리를 바꿉니다. 같은 알이 세 개 이상 이어지면 사라지고 점수가 됩니다. 60초 동안 연쇄가 이어지면 배수가 오르고, 점수가 기록입니다."
+  },
+  {
+    id: "tug", title: "한 줄 줄다리기", file: "tug.html",
+    kind: "arcade", mechanism: "줄다리기", unit: "판", mode: "max",
+    added: "2026-12-30", accent: "g-tug",
+    tagline: "좌우를 번갈아 눌러 줄을 당기기",
+    desc: "왼쪽·오른쪽을 번갈아 탭해 줄을 당깁니다. 점점 세게 당기는 상대를 이기고 매듭을 내 쪽 끝까지 끌어오면 한 판 승리, 이긴 판 수가 기록입니다."
+  },
+
   /* ---- 동적 아케이드 (2026-12-28 신규 2종) ---- */
   {
     id: "flip", title: "한 줄 뒤집기", file: "flip.html",

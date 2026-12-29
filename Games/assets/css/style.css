@@ -1248,3 +1248,15 @@ img, svg { max-width: 100%; }
 .g-flip .game-icon { color: #4338ca; border-color: rgba(99, 102, 241, .32); }
 .g-rope { --card-grad: linear-gradient(90deg, #f59f00, #f7d046); }
 .g-rope .game-icon { color: #b45309; border-color: rgba(245, 159, 0, .32); }
+
+/* ==========================================================================
+   2026-12-30 — 동적 게임 추가 (여섯 칸 맞추기 · 한 줄 줄다리기)
+   --------------------------------------------------------------------------
+   * 이웃한 알을 바꿔 세 알을 맞추는 판과, 좌우를 번갈아 눌러 줄을 당기는
+     줄다리기. 카드 그라데이션과 아이콘 색만 게임별로 다르고 무대·HUD·광고
+     규칙은 기존 21종과 동일합니다.
+   ========================================================================== */
+.g-match { --card-grad: linear-gradient(90deg, #ff8a9a, #8b96ff); }
+.g-match .game-icon { color: #be3a5b; border-color: rgba(255, 138, 154, .32); }
+.g-tug { --card-grad: linear-gradient(90deg, #34e7d4, #ff9a76); }
+.g-tug .game-icon { color: #0e7490; border-color: rgba(52, 231, 212, .32); }

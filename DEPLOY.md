@@ -103,3 +103,14 @@ git add -A && git commit -m "feat(games): 하루이음 배포" && git push
 | 검증 | `sites/daily-games`: `verify.py` 통과 2800 · 실패 0, `verify.py --browser`(Playwright) 통과 3432 · 실패 0 |
 | 라이브 | `https://eum-studio.github.io/Games/`·`guide.html` 포함 사이트맵 24 URL HTTP 200, 푸터 링크·guide 링크 반영 확인 |
 | IndexNow | Games 24 URL(사이트맵 기준) 포함 72 URL 통보 → HTTP 200 |
+
+## 배포 기록 (2027-01-02) — 하루이음 동적 게임 1종(한 줄 컵 찾기) · 통합 sitemap 198 URL · 기출이음 2200문항 · 기준이음 62편
+
+| 항목 | 결과 |
+| --- | --- |
+| 커밋 | `Games/`에 `cup.html`·`assets/js/cup.js` 추가, 바뀐 `Games/*.html`·`assets/js/arcade.js`·`assets/js/home.js` 등 · `build_hub.py` Games 필터에 `/cup.html` 추가 |
+| 하루이음 | 동적 게임 **한 줄 컵 찾기**(id `cup`, 동적 ㉔, 컵 추적 셸 게임) 1종 추가 → 동적 24종 + 퍼즐 3종 = **27종**. 홈 '오늘의 세 칸' = 컵 찾기·여섯 칸 맞추기·한 줄 줄다리기, '전체 게임'에 컵 찾기 타일 추가 |
+| 기출이음 | 2022년 제33회 공인중개사 2차 1교시 80문항 추가(누적 **2200문항**, 자격 5종). `/Prize/sitemap.xml` 97 URL |
+| 기준이음 | 2027-01-02 신규 2편(연말정산 간소화 1월 15일 개통·일괄제공 1월 19일, 사회보장정보시스템 연도전환 1월 4일 08시) → 총 **62편**, `/Blog/sitemap.xml` 72 URL |
+| 통합 sitemap | `build_hub.py`: Prize 97 + Blog 72 + Games 28(대표 URL만) + 루트 1 = **198 URL** |
+| 검증 | `sites/daily-games`: `verify.py` 통과 3458 · 실패 0, `verify.py --browser` 통과 4365 · 실패 0(Playwright, 390·1280, 콘솔 0) |

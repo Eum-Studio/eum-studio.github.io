@@ -34,7 +34,8 @@ window.HKX = (function () {
     flip: function (v) { return Math.round(v) + "m"; },
     rope: function (v) { return Math.round(v) + "번"; },
     match: function (v) { return Math.round(v) + "점"; },
-    tug: function (v) { return Math.round(v) + "판"; }
+    tug: function (v) { return Math.round(v) + "판"; },
+    cup: function (v) { return Math.round(v) + "판"; }
   };
   var reduced = false;
   try {
